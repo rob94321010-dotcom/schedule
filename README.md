@@ -4,9 +4,21 @@
 
 A free, sign-up-free scheduler that keeps all your data on your own device. Works for staff shifts, lessons, and everyday plans.
 
+**▶ 直接使用 / Try it：https://rob94321010-dotcom.github.io/schedule/**
+（打開後按「看示範」就有範例資料 / Tap 「看示範」 to load sample data. The interface is in Traditional Chinese.）
+
+![排程表示範畫面：同一位老師同時被排兩堂課，標成紅色](screenshot.png)
+
 ---
 
 ## 中文
+
+### 作品說明
+- **想解決的問題**：排人、排課、排事情時，常常排完才發現同一個人或同一個地點被排了兩次；時間改了，還要再一一通知對方。
+- **做法**：排進去之前先檢查有沒有撞期，改完時間後直接產生可以貼到LINE的通知文字。
+- **分工**：這是陳正立（Rob Chen）與AI協作完成的個人專案。需求、排程規則和測試由我負責，程式碼由AI協助產出。
+- **目前狀態**：Beta 0.9，持續收集意見中。
+- **其他作品與經歷**：[專案管理作品集](https://rob94321010-dotcom.github.io/robchen_portfolio_PMP/?lang=zh)
 
 ### 這是什麼
 一個打開就能用的排程工具。理髮師記客人時段、音樂老師排課、小團隊排班、家裡排接送都適用。排進去之前就會告訴你有沒有撞期。
@@ -49,6 +61,13 @@ A free, sign-up-free scheduler that keeps all your data on your own device. Work
 ---
 
 ## English
+
+### About this project
+- **Problem**: when scheduling people, lessons, or tasks, double bookings are often noticed only afterwards, and every change means telling people one by one.
+- **Approach**: check for conflicts before saving, then generate a ready-to-paste notice when a time changes.
+- **Who did what**: a personal project by Rob Chen, built in collaboration with AI. I was responsible for the requirements, scheduling rules, and testing; the code was produced with AI assistance.
+- **Status**: Beta 0.9, collecting feedback.
+- **More of my work**: [Project management portfolio](https://rob94321010-dotcom.github.io/robchen_portfolio_PMP/?lang=en)
 
 ### What it is
 A scheduler you can use right away, no account needed. Barbers, music teachers, small teams, and families can all use it. It warns you about conflicts before you save.
