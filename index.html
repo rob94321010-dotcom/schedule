@@ -378,8 +378,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <label for="fFreq">頻率</label>
       <select id="fFreq"><option value="0">只排這次</option><option value="7">每週</option><option value="14">每半個月（隔 2 週）</option><option value="30">每個月（同一天）</option></select>
       <div id="fRepRow" hidden>
-        <label for="fCount">共幾次（含第一次）</label>
-        <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="fCount" aria-label="少一次">−</button><input type="number" id="fCount" min="2" max="60" value="4" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="fCount" aria-label="多一次">＋</button><span class="hint cntEnd" id="fRepEnd"></span></div>
+        <label for="fCount">再重複幾次</label>
+        <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="fCount" aria-label="少一次">−</button><input type="number" id="fCount" min="1" max="60" value="1" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="fCount" aria-label="多一次">＋</button><span class="hint cntEnd" id="fRepEnd"></span></div>
         <div class="chips quickN" data-for="fCount"><span class="qnL">快速選：</span><button type="button" data-w="4">1 個月</button><button type="button" data-w="8">2 個月</button></div>
       </div>
       <input type="hidden" id="fRep" value="1:7">
@@ -473,7 +473,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <label>頻率</label>
   <div class="chips" id="rollIv"><button type="button" data-iv="7">每週</button><button type="button" data-iv="14">每半個月</button><button type="button" data-iv="30">每個月</button></div>
   <label for="rollCount">再排幾次</label>
-  <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="rollCount" aria-label="少一次">−</button><input type="number" id="rollCount" min="1" max="60" value="4" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="rollCount" aria-label="多一次">＋</button></div>
+  <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="rollCount" aria-label="少一次">−</button><input type="number" id="rollCount" min="1" max="60" value="1" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="rollCount" aria-label="多一次">＋</button></div>
   <div class="chips quickN" data-for="rollCount"><span class="qnL">快速選：</span><button type="button" data-w="4">1 個月</button><button type="button" data-w="8">2 個月</button></div>
   <ul class="rollList" id="rollList"></ul>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="rollSkip" style="width:20px;min-height:20px"> 撞期的那週先跳過</label>
@@ -726,7 +726,7 @@ function fillForm(x){
   $('fRes').value=x?x.res||'':$('fRes').value;
   $('fDate').value=x?x.date:day;if(x)$('fStart').value=x.start;else if(!$('fStart').value)$('fStart').value=S().open;
   durSel=x?+x.dur:60;$('fDur').value=durSel;
-  $('fNote').value=x?x.note||'':'';$('fFreq').value='0';$('fCount').value=4;$('fFreq').disabled=!!x;syncRep();
+  $('fNote').value=x?x.note||'':'';$('fFreq').value='0';$('fCount').value=1;$('fFreq').disabled=!!x;syncRep();
   $('delete').hidden=!x;$('deleteSeries').hidden=!(x&&x.series);$('extra').hidden=!x;$('ics').hidden=!(x&&downloads);
   $('nameHint').hidden=true;
   if(x)$('msg').textContent=x.prev&&!x.prev.sent?'💬 通知對方（時間改過了）':'💬 通知對方';
@@ -821,12 +821,13 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal'){closeModal();m
 /* ---------- save ---------- */
 const stepD=(d,k,iv)=>iv===30?addMonths(d,k):addDays(d,k*iv);
 const freqName=iv=>iv===30?'每個月':iv===14?'每半個月':'每週';
+const repCount=(w,iv)=>iv===30?({4:1,8:2})[w]:Math.max(1,Math.round(w*7/iv)-1);
 const qCount=(w,iv)=>iv===30?({4:1,8:2,13:3,26:6})[w]:Math.round(w*7/(iv||7));
 function syncRep(){
-  const iv=+$('fFreq').value,n=Math.max(2,Math.min(60,Math.round(+$('fCount').value)||2));
+  const iv=+$('fFreq').value,rep=Math.max(1,Math.min(60,Math.round(+$('fCount').value)||1)),n=rep+1;
   $('fRepRow').hidden=!iv;$('fRep').value=iv?`${n}:${iv}`:'1:7';
-  if(iv&&$('fDate').value)$('fRepEnd').textContent=`最後一次：${mdw(stepD($('fDate').value,n-1,iv))}`;
-  document.querySelectorAll('.quickN[data-for=fCount] [data-w]').forEach(b=>b.classList.toggle('on',iv&&Math.max(2,qCount(+b.dataset.w,iv))===n));
+  if(iv&&$('fDate').value)$('fRepEnd').textContent=`共 ${n} 次，最後一次：${mdw(stepD($('fDate').value,rep,iv))}`;
+  document.querySelectorAll('.quickN[data-for=fCount] [data-w]').forEach(b=>b.classList.toggle('on',iv&&repCount(+b.dataset.w,iv)===rep));
 }
 function repOf(){if(editId)return[1,7];const[n,i]=($('fRep').value||'1:7').split(':').map(Number);return[n||1,i||7]}
 function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').value),phone:$('fPhone').value.trim(),date:$('fDate').value,start:$('fStart').value,dur:Math.round(+$('fDur').value),note:$('fNote').value.trim()}}
@@ -864,7 +865,7 @@ function openRoll(){
   const x=items().find(y=>y.id===editId);if(!x)return;
   const sib=x.series?items().filter(y=>y.series===x.series&&y.date>=x.date).sort((a,b)=>a.date.localeCompare(b.date)):[x];
   const last=sib[sib.length-1]||x;
-  roll={id:x.id,from:last.date,cnt:4,iv:7,skip:true};$('rollCount').value=4;
+  roll={id:x.id,from:last.date,cnt:1,iv:7,skip:true};$('rollCount').value=1;
   $('rollWho').textContent=`${x.name} · 週${WD[pd(x.date).getDay()]} ${x.start}–${ts(span(x)[1])}${x.res?' · '+x.res:''}`;
   $('rollFrom').textContent=last.date!==x.date?`目前已經排到 ${mdw(last.date)}，會從那之後開始展延。`:'';
   $('rollSkip').checked=true;renderRoll();$('rollDlg').classList.add('on');
@@ -938,7 +939,7 @@ document.addEventListener('click',e=>{
   const st=e.target.closest('.cntBtn');
   if(st){const inp=$(st.dataset.for);inp.value=Math.max(+inp.min||1,Math.min(+inp.max||60,(+inp.value||0)+(+st.dataset.step)));inp.dispatchEvent(new Event('input',{bubbles:true}));return}
   const q=e.target.closest('.quickN [data-w]');
-  if(q){const f=q.closest('.quickN').dataset.for,iv=f==='fCount'?+$('fFreq').value:roll.iv;const inp=$(f);inp.value=Math.max(+inp.min||1,qCount(+q.dataset.w,iv||7));inp.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(q){const f=q.closest('.quickN').dataset.for,iv=f==='fCount'?+$('fFreq').value:roll.iv;const inp=$(f);inp.value=f==='fCount'?repCount(+q.dataset.w,iv||7):Math.max(+inp.min||1,qCount(+q.dataset.w,iv||7));inp.dispatchEvent(new Event('input',{bubbles:true}))}
 });
 function renderTagSug(){
   const cur=tagsOf({res:$('fRes').value}),cnt={};
