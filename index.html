@@ -224,7 +224,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .privPop h3{margin:0 0 6px;font-size:16px}.privPop h4{margin:10px 0 2px;font-size:14px}
 .privPop ul{margin:0;padding-inline-start:18px}.privPop li{margin:2px 0}.privPop p{margin:2px 0 0}
 .privWarn{color:var(--mute);font-size:13px;margin-top:8px!important}
-.privMore{margin-top:8px;min-height:36px!important;font-size:14px!important;padding:0 12px!important;border-radius:999px!important}
 .privacy{margin:8px 0 0;font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fbBtn{min-height:40px!important;font-size:15px!important;padding:0 14px!important;border-radius:999px!important}
 .sh{margin:22px 0 6px;font-size:16px}
@@ -258,11 +257,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <li>開發者和網站都<b>收不到、也看不到</b>您的資料。</li>
         <li>沒有帳號、沒有追蹤、沒有廣告。</li>
         <li>手機和電腦的資料各自獨立；換裝置請用備份檔搬過去。</li>
+        <li>密碼鎖防止別人翻看裝置；備份檔用您設定的密碼加密。</li>
       </ul>
       <h4>想自己確認？</h4>
       <p>打開排程表後，把裝置切到<b>飛航模式</b>，照樣可以新增、修改。沒有網路也能用，代表資料沒有送到任何地方。</p>
       <p class="privWarn">清除瀏覽器資料、或很久沒打開，資料可能會不見，請定期到「設定與備份」匯出備份。</p>
-      <button type="button" class="privMore" id="privMore">完整隱私說明 ›</button>
     </div>
   </div>
   <div class="hrow">
@@ -284,7 +283,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。也可以在表單裡直接改結束時間。</div></details>
       <details class="hi"><summary>撞期會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
       <details class="hi"><summary>看一週或一個月</summary><div>上方切換「日／週／月」。月曆上點某一天就會打開那天。手機上左右滑可以換頁。</div></details>
-      <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一個月～六個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一個月到六個月，撞期的那週會先跳過。新增時也可以在「頻率」直接選。<br>・<b>💬 異動通知</b>：時間改過（拖曳、修改、交換）之後，下方會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給同學或同事。刪除會產生取消通知，展延會列出所有日期。之後點那一格也能再複製。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
+      <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一個月～六個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一個月到六個月，撞期的那週會先跳過。新增時也可以在「頻率」直接選。<br>・<b>💬 通知對方</b>：時間改過（拖曳、修改、交換）之後，下方提示列會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給對方。刪除會產生取消通知，展延會列出所有日期。之後點那一格，也能再按「💬 通知對方」補發。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
       <details class="hi"><summary>誰／哪裡</summary><div>填這件事牽涉到的人或地方，可以填好幾個，用逗號或「、」分開。同一時間<b>有同一個人或同一個地方</b>才算撞；都沒填就當作只有一個位子。<br>・排人：標題「早班」，誰填「Ben」→ Ben 和 Alice 同時上班不算撞。<br>・排課：標題「鋼琴課」，填「王老師、琴房A」→ 老師或教室被排兩堂就警告。<br>・排事情：標題「週會」，填「Ben、Alice」→ 檢查兩人當時有沒有空。</div></details>
       <details class="hi"><summary>跳到某天</summary><div>點上方的日期標題（▾）可以直接選日期。一週從週日或週一開始，可在「設定與備份」改。</div></details>
       <details class="hi"><summary>交換時段</summary><div>點 Ben 那格 →「⇄ 與別人交換時段」→ 再點 Alice 那格（可以先換到別天、別週）→ 確認。兩人的日期和時間會對調。</div></details>
@@ -315,9 +314,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <p class="emptyHint" id="emptyHint" hidden>點時間軸的空白處，或按「＋」就能新增。</p>
     <div class="swapBar" id="swapBar" hidden><span id="swapTxt"></span><button type="button" id="swapCancel">取消</button><span class="swLegend"><span><i style="outline:2px solid #6fd3a0"></i>可以直接換</span><span><i style="outline:2px dashed #ff7a63;background:repeating-linear-gradient(45deg,#ff7a6366 0 3px,transparent 3px 6px)"></i>換了會撞期</span></span></div>
     <div id="board"></div>
-    <div class="below" id="below">
-      <h3>這天的空檔</h3>
-      <div class="free" id="free"></div>
       <ul class="issues" id="issues"></ul>
     </div>
     <details class="set">
@@ -340,24 +336,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <p class="hint" id="lastBk"></p>
       <div class="acts"><button type="button" id="exp" class="primary">匯出加密備份</button><button type="button" id="impBtn">匯入備份</button></div>
       <input type="file" id="impFile" accept=".schedbak,.json,application/json,application/octet-stream" hidden>
-      <details class="more"><summary>從舊版貼上備份文字</summary>
-        <textarea id="io" placeholder="把舊版「複製備份」的文字貼在這裡"></textarea>
-        <div class="acts"><button type="button" id="import">用這份備份還原</button></div>
-      </details>
       <h4 class="sh">🧹 清除資料</h4>
       <p class="hint" style="margin-top:0">換裝置或不用了，可以把這台裝置上的排程、設定和密碼鎖全部清掉。清掉之後無法復原，建議先匯出備份。</p>
       <div class="acts"><button type="button" id="wipe" class="del" style="padding:0 16px;border:1px solid var(--bad)">清除這台裝置上的全部資料</button></div>
-      <h4 class="sh" id="privFull">隱私說明</h4>
-      <ul class="hint plist">
-        <li>所有排程只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器。手機、平板、電腦都一樣。</li>
-        <li>手機和電腦的資料各自獨立、不會互通；想換到另一台裝置使用，請用備份檔搬過去。</li>
-        <li>網站只負責把這個工具的畫面送到你的裝置，收不到、也看不到任何人的資料。</li>
-        <li>想自己確認：打開排程表後切到飛航模式，照樣可以新增、修改，代表資料沒有送到任何地方。</li>
-        <li>沒有帳號、沒有追蹤、沒有廣告。</li>
-        <li>密碼鎖是防止別人翻看手機；備份檔則是真正加密的。</li>
-        <li>清除瀏覽器資料、或 iPhone 上很久沒打開，資料可能會不見，請定期匯出備份。</li>
-      </ul>
-      <p class="hint">排程表 Beta 0.9（2026-11-23）</p>
+      <p class="hint">排程表 Beta 0.9（2026-12-29）・隱私說明請點頁面上方的 🔒</p>
     </details>
   </section>
 
@@ -379,7 +361,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <input id="fRes" placeholder="例如：Ben　或　王老師、琴房A、小明">
       <div class="chips tagSug" id="tagSug"></div>
       <label for="fRep">頻率</label>
-      <select id="fRep"><option value="1:7">只排這次</option><option value="4:7">每週，共 4 次（約一個月）</option><option value="8:7">每週，共 8 次（約兩個月）</option><option value="13:7">每週，共 13 次（約三個月）</option><option value="26:7">每週，共 26 次（約六個月）</option><option value="4:14">隔週，共 4 次</option><option value="6:14">隔週，共 6 次（約三個月）</option><option value="13:14">隔週，共 13 次（約六個月）</option></select>
+      <select id="fRep"><option value="1:7">只排這次</option><optgroup label="每週"><option value="4:7">每週，持續 1 個月</option><option value="8:7">每週，持續 2 個月</option><option value="13:7">每週，持續 3 個月</option><option value="26:7">每週，持續 6 個月</option></optgroup><optgroup label="隔週"><option value="2:14">隔週，持續 1 個月</option><option value="4:14">隔週，持續 2 個月</option><option value="7:14">隔週，持續 3 個月</option><option value="13:14">隔週，持續 6 個月</option></optgroup></select>
       <div class="check" id="check"></div>
       <details class="more">
         <summary>更多：電話、備註</summary>
@@ -397,7 +379,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="extra" id="extra" hidden>
         <button type="button" id="swap">⇄ 與別人交換時段</button>
         <button type="button" id="rebook">↻ 展延該時段（一個月～六個月）</button>
-        <button type="button" id="msg">💬 複製通知訊息</button>
+        <button type="button" id="msg">💬 通知對方</button>
         <button type="button" id="ics" hidden>🔔 加到手機行事曆（提醒自己）</button>
       </div>
     </form>
@@ -467,9 +449,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h3 id="rollTitle">展延該時段</h3>
   <p style="margin:0 0 4px;font-weight:700" id="rollWho"></p>
   <p class="hint" id="rollFrom" style="margin:0"></p>
-  <label>展延多久</label>
+  <label>再持續多久</label>
   <div class="chips" id="rollN"><button type="button" data-n="1">再 1 次</button><button type="button" data-n="4">1 個月</button><button type="button" data-n="8">2 個月</button><button type="button" data-n="13">3 個月</button><button type="button" data-n="26">6 個月</button></div>
-  <label>多久一次</label>
+  <label>頻率</label>
   <div class="chips" id="rollIv"><button type="button" data-iv="7">每週</button><button type="button" data-iv="14">隔週</button></div>
   <ul class="rollList" id="rollList"></ul>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="rollSkip" style="width:20px;min-height:20px"> 撞期的那週先跳過</label>
@@ -634,14 +616,13 @@ function render(){
   else if(view==='week'){const m=weekStart(day);$('dayLabel').textContent=md(m)+' – '+md(addDays(m,6))}
   else $('dayLabel').textContent=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月';
   $('vDay').classList.toggle('on',view==='day');$('vWeek').classList.toggle('on',view==='week');$('vMonth').classList.toggle('on',view==='month');
-  $('week').hidden=view!=='day';$('below').hidden=view!=='day';
+  $('week').hidden=view!=='day';
   $('demo').hidden=!demo;
   $('emptyHint').hidden=demo||store.items.length>0;
   $('board').classList.toggle('swaping',!!swapSrc);
   renderStrip();
   view==='day'?renderDay():view==='week'?renderWeekView():renderMonthView();
   markSwap();
-  if(view==='day')renderBelow();
   const all=items();
   renderTagSug();
   $('nameList').innerHTML=[...new Set(all.slice().sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start)).map(x=>x.name))].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('');
@@ -694,17 +675,6 @@ function renderMonthView(){
   }).join('');
   $('board').innerHTML=`<div class="mohead">${Array.from({length:7},(_,i)=>`<span>週${WD[(i+WS())%7]}</span>`).join('')}</div><div class="mogrid">${cells}</div>`;
 }
-function renderBelow(){
-  const list=items().filter(x=>x.date===day),g=gaps(day);
-  $('free').innerHTML=g.length?g.map(([a,b])=>`<button type="button" data-free="${a}">${ts(a)}–${ts(b)}</button>`).join(''):'<span class="hint">這天排滿了。</span>';
-  const iss=[];
-  for(const x of list){
-    const c=clashes(x,list),b=span(x)[1];
-    c.hard.forEach(y=>{if(x.id<y.id){const sh=sharedTags(x,y);iss.push(`<li><b style="color:var(--bad)">重疊</b> ${esc(x.name)} ${x.start}–${ts(b)} 和 ${esc(y.name)} ${y.start}–${ts(span(y)[1])}${sh.length?`（${sh.map(esc).join('、')} 同時被排兩件）`:''}</li>`)}});
-    c.soft.forEach(y=>{if(span(y)[0]>=b)iss.push(`<li><b style="color:var(--warn)">太緊</b> ${esc(x.name)} 結束到 ${esc(y.name)} 開始不到 ${S().buffer} 分鐘</li>`)});
-  }
-  $('issues').innerHTML=list.length?iss.join(''):'<li style="color:var(--mute);list-style:none;margin-inline-start:-20px">這天還沒有排任何事，點時間軸空白處就能新增。</li>';
-}
 
 /* ---------- form ---------- */
 function renderChips(){
@@ -737,7 +707,7 @@ function fillForm(x){
   $('fNote').value=x?x.note||'':'';$('fRep').value='1:7';$('fRep').disabled=!!x;
   $('delete').hidden=!x;$('deleteSeries').hidden=!(x&&x.series);$('extra').hidden=!x;$('ics').hidden=!(x&&downloads);
   $('nameHint').hidden=true;
-  if(x)$('msg').textContent=x.prev&&!x.prev.sent?'💬 複製異動通知（時間改過了）':'💬 複製時段通知';
+  if(x)$('msg').textContent=x.prev&&!x.prev.sent?'💬 通知對方（時間改過了）':'💬 通知對方';
   renderChips();renderCheck();renderTagSug();
   document.querySelectorAll('.blk.sel').forEach(e=>e.classList.remove('sel'));
   if(x){const el=document.querySelector(`.blk[data-id="${x.id}"]`);if(el)el.classList.add('sel')}
@@ -1043,7 +1013,6 @@ $('jump').onchange=e=>{if(e.target.value)go(e.target.value)};
 $('vWeek').onclick=()=>{view='week';render()};$('vMonth').onclick=()=>{view='month';render()};
 $('add').onclick=quickAdd;$('fab').onclick=quickAdd;
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)go(b.dataset.d)});
-$('free').addEventListener('click',e=>{const b=e.target.closest('[data-free]');if(b){const r=b.getBoundingClientRect();openQuick(+b.dataset.free,0,day,r.left+r.width/2,r.top)}});
 $('clearDemo').onclick=()=>{demo=false;fillForm(null);render()};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&QK){closeQuick();return}
@@ -1209,7 +1178,6 @@ function restore(raw){
   store=d;demo=false;persist();loadSettingsUI();fillForm(null);render();renderBanners();
   toast('已還原 '+d.items.length+' 筆',()=>{store=JSON.parse(before);demo=wasDemo;if(!demo)persist();loadSettingsUI();render()});
 }
-$('import').onclick=()=>{try{restore(JSON.parse($('io').value))}catch(e){toast('備份內容看不懂，請確認是完整複製的文字')}};
 
 /* ---------- wipe ---------- */
 $('wipe').onclick=()=>{$('wipeTxt').value='';$('wipeOk').disabled=true;$('wipeDlg').classList.add('on');$('wipeTxt').focus()};
@@ -1300,7 +1268,6 @@ $('fbCopy').onclick=async()=>{const t=$('fbText').value;try{await navigator.clip
  btn.addEventListener('click',()=>{if(pop.hidden){show();pinned=true}else if(pinned)hide();else pinned=true});
  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!wrap.contains(e.target))hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){hide();btn.focus()}});
- $('privMore').onclick=()=>{hide();const d=document.querySelector('details.set');if(d)d.open=true;$('privFull').scrollIntoView({behavior:'smooth',block:'start'})};
 }
 
 /* ---------- demo video ---------- */
