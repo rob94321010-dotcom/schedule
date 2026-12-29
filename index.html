@@ -190,7 +190,7 @@ details.set summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;
 .swl{margin:6px 0;padding:10px 12px;background:var(--panel);border-radius:10px}.swl b{font-size:16px}
 .mocell .ev{cursor:pointer}
 .cntRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cntRow input{width:84px;text-align:center;font-size:18px;font-weight:700}.cntBtn{width:44px;padding:0;font-size:20px}
-.cntEnd{margin:0}
+.cntEnd{margin:0}.cntEnd.far,.farLine{color:var(--warn);font-weight:700}
 .rollList{list-style:none;padding:0;margin:12px 0 4px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 .rollList li{padding:7px 12px;border-bottom:1px solid var(--line);font-size:15px}.rollList li:last-child{border-bottom:0}
 .rollList li span{font-size:14px}.rollList .rb{background:var(--badBg)}.rollList .rb span{color:var(--bad);font-weight:700}.rollList .rk{color:var(--ok);font-weight:700}
@@ -474,8 +474,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <label for="rollCount">再排幾次</label>
   <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="rollCount" aria-label="少一次">−</button><input type="number" id="rollCount" min="1" max="60" value="1" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="rollCount" aria-label="多一次">＋</button></div>
   <ul class="rollList" id="rollList"></ul>
+  <p class="hint farLine" id="rollFar" hidden></p>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="rollSkip" style="width:20px;min-height:20px"> 撞期的那週先跳過</label>
   <div class="acts"><button type="button" id="rollOk" class="primary">排入</button><button type="button" id="rollNo" class="ghostBtn">取消</button></div>
+</div></div>
+<div class="modal" id="cfDlg" role="dialog" aria-modal="true" aria-labelledby="cfTitle"><div class="dlg warnTop">
+  <h3 id="cfTitle"></h3>
+  <p id="cfBody" style="margin:0"></p>
+  <div class="acts"><button type="button" id="cfOk" class="primary">確定排入</button><button type="button" id="cfNo" class="ghostBtn">回去修改</button></div>
 </div></div>
 <div class="modal" id="msgDlg" role="dialog" aria-modal="true" aria-labelledby="msgTitle"><div class="dlg">
   <h3 id="msgTitle">通知訊息</h3>
@@ -818,13 +824,20 @@ $('mCancel').onclick=()=>{closeModal();mHandlers.cancel&&mHandlers.cancel()};
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal'){closeModal();mHandlers.cancel&&mHandlers.cancel()}});
 
 /* ---------- save ---------- */
+const overYear=(first,last)=>last>addMonths(first,12);
+let cfYes=null;
+function askFar(first,last,count,yes){
+  $('cfTitle').textContent='排到一年以後了';
+  $('cfBody').innerHTML=`從 ${mdw(first)} 排到 <b>${mdw(last)}</b>，共 ${count} 次，已經超過一年。時間拉太長，中間容易有變動，確定要一次排這麼遠嗎？`;
+  cfYes=yes;$('cfDlg').classList.add('on');$('cfNo').focus();
+}
 const stepD=(d,k,iv)=>iv===30?addMonths(d,k):addDays(d,k*iv);
 const freqName=iv=>iv===30?'每個月':iv===14?'每半個月':'每週';
 function syncRep(){
   const raw=Math.round(+$('fCount').value)||1,iv=+$('fFreq').value,rep=Math.max(1,Math.min(60,raw)),n=rep+1;
   if(raw>60)$('fCount').value=60;
   $('fRepRow').hidden=!iv;$('fRep').value=iv?`${n}:${iv}`:'1:7';
-  if(iv&&$('fDate').value)$('fRepEnd').textContent=`共 ${n} 次，最後一次：${mdw(stepD($('fDate').value,rep,iv))}${raw>60?'（最多再重複 60 次）':''}`;
+  if(iv&&$('fDate').value){const last=stepD($('fDate').value,rep,iv),far=overYear($('fDate').value,last);$('fRepEnd').textContent=`共 ${n} 次，最後一次：${mdw(last)}${raw>60?'（最多再重複 60 次）':''}${far?'　⚠ 超過一年':''}`;$('fRepEnd').classList.toggle('far',far)}
 }
 function repOf(){if(editId)return[1,7];const[n,i]=($('fRep').value||'1:7').split(':').map(Number);return[n||1,i||7]}
 function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').value),phone:$('fPhone').value.trim(),date:$('fDate').value,start:$('fStart').value,dur:Math.round(+$('fDur').value),note:$('fNote').value.trim()}}
@@ -834,6 +847,7 @@ function submitForm(){
   if(!base.date||!base.start)return;
   if(!(base.dur>0)||(tm($('fEnd').value)<=tm(base.start))){$('fEnd').focus();toast('結束時間要晚於開始時間');return}
   const[reps,iv]=repOf(),x={...base,id:editId||'__new'};let hard=[];
+  if(reps>1&&!submitForm.farOk){const last=stepD(base.date,reps-1,iv);if(overYear(base.date,last)){askFar(base.date,last,reps,()=>{submitForm.farOk=true;submitForm();submitForm.farOk=false});return}}
   for(let i=0;i<reps;i++)hard.push(...clashes({...x,date:stepD(x.date,i,iv)},items()).hard);
   if(hard.length)askOverlap(x,hard,{onOk:()=>saveBase(base,reps,iv),onFree:f=>{$('fStart').value=ts(f);renderCheck();submitForm()},onCancel:()=>$('fStart').focus()});
   else saveBase(base,reps,iv);
@@ -877,15 +891,20 @@ function renderRoll(){
   const plan=rollPlan(),bad=plan.filter(p=>p.hard.length).length;
   $('rollList').innerHTML=plan.map(p=>`<li class="${p.hard.length?'rb':''}">${mdw(p.n.date)} ${p.n.start}${p.hard.length?` <span>⚠ 跟 ${p.hard.map(y=>esc(y.name)).join('、')} 撞期${roll.skip?'，這週跳過':''}</span>`:' <span class="rk">✓</span>'}</li>`).join('');
   const cnt=roll.skip?plan.length-bad:plan.length;
+  const lastP=plan.length?plan[plan.length-1].n.date:null,farR=lastP&&overYear(T,lastP);
+  $('rollFar').hidden=!farR;if(farR)$('rollFar').textContent=`⚠ 最後一次是 ${mdw(lastP)}，已經超過一年後`;
   $('rollOk').textContent=`展延 ${cnt} 次`;$('rollOk').disabled=!cnt;
   $('rollOk').classList.toggle('danger',!roll.skip&&bad>0);
 }
 $('rollCount').addEventListener('input',()=>{if(!roll)return;const raw=Math.round(+$('rollCount').value)||1;roll.cnt=Math.max(1,Math.min(60,raw));if(raw>60){$('rollCount').value=60;toast('一次最多展延 60 次')}renderRoll()});
 $('rollIv').addEventListener('click',e=>{const b=e.target.closest('[data-iv]');if(b){roll.iv=+b.dataset.iv;renderRoll()}});
 $('rollSkip').onchange=e=>{roll.skip=e.target.checked;renderRoll()};
+$('cfOk').onclick=()=>{$('cfDlg').classList.remove('on');const f=cfYes;cfYes=null;f&&f()};
+$('cfNo').onclick=()=>{$('cfDlg').classList.remove('on');cfYes=null};
 $('rollNo').onclick=()=>$('rollDlg').classList.remove('on');
 $('rollOk').onclick=()=>{
   const x=items().find(y=>y.id===roll.id);if(!x)return;
+  {const ap=rollPlan(),lp=ap.length?ap[ap.length-1].n.date:null;if(lp&&overYear(T,lp)&&!roll.farOk){const c=(roll.skip?ap.filter(p=>!p.hard.length):ap).length;askFar(ap[0].n.date,lp,c,()=>{roll.farOk=true;$('rollOk').onclick()});return}}
   const all=rollPlan(),plan=all.filter(p=>!roll.skip||!p.hard.length),series=x.series||uid(),skipped=all.length-plan.length;
   $('rollDlg').classList.remove('on');
   mutate(arr=>{const src=arr.find(y=>y.id===x.id);if(src&&!src.series)src.series=series;for(const p of plan)arr.push({...p.n,id:uid(),series})},`已展延 ${x.name} ${plan.length} 次${skipped?`，跳過 ${skipped} 週`:''}，排到 ${md(plan.length?plan[plan.length-1].n.date:x.date)}`,()=>seriesText(x,plan.map(p=>p.n)));
@@ -1051,7 +1070,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&QK){closeQuick();return}
   if(e.key==='Escape'&&swapSrc&&!document.querySelector('.modal.on')){endSwap();return}
   if(document.documentElement.classList.contains('locked'))return;
-  if(e.key==='Escape'){['pwDlg','wipeDlg','fbDlg'].forEach(i=>$(i).classList.remove('on'));if(pwResolve){const r=pwResolve;pwResolve=null;r(null)}$('swapDlg').classList.remove('on');$('rollDlg').classList.remove('on');closeModal();$('msgDlg').classList.remove('on');closePanel();return}
+  if(e.key==='Escape'){$('cfDlg').classList.remove('on');['pwDlg','wipeDlg','fbDlg'].forEach(i=>$(i).classList.remove('on'));if(pwResolve){const r=pwResolve;pwResolve=null;r(null)}$('swapDlg').classList.remove('on');$('rollDlg').classList.remove('on');closeModal();$('msgDlg').classList.remove('on');closePanel();return}
   if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey||document.querySelector('.modal.on'))return;
   const k=e.key.toLowerCase();
   if(k==='n'){e.preventDefault();quickAdd()}else if(k==='t')go(T);else if(k==='d'){view='day';render()}else if(k==='w'){view=view==='week'?'day':'week';render()}else if(k==='m'){view=view==='month'?'day':'month';render()}
