@@ -194,6 +194,8 @@ details.set summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;
 .rollList li span{font-size:14px}.rollList .rb{background:var(--badBg)}.rollList .rb span{color:var(--bad);font-weight:700}.rollList .rk{color:var(--ok);font-weight:700}
 button:disabled{opacity:.5;cursor:not-allowed}
 .tagSug{margin-top:6px}.tagSug button{min-height:34px;font-size:13px;padding:0 10px}.tagSug button.on{background:var(--ac,var(--band));border-color:var(--ac,var(--band));color:#fff}
+.demoVid{display:block;width:100%;max-width:320px;aspect-ratio:390/844;max-height:70vh;border-radius:14px;background:#0f1428;margin:4px 0 6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vidCap{margin:0 0 8px;font-size:14px;opacity:.9}
 .emptyHint{margin:0 0 12px;font-size:15px;color:var(--mute)}
 .linkBtn{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--ink);border-color:var(--line);background:var(--panel)}
 .demoBtn{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;background:#fff;color:#1d2b64;border-color:#fff;font-weight:700}
@@ -202,6 +204,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .qk.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:auto;max-width:none;border-radius:18px 18px 0 0;padding:16px 16px 22px}
 .qk #qkName{font-size:19px;font-weight:700;border-width:0 0 2px;border-radius:0;padding-inline:2px;background:transparent}
 .qk #qkName:focus-visible{outline:0;border-bottom-color:var(--focus)}
+.qkTimes{display:flex;align-items:flex-end;gap:8px;margin:6px 0 4px}.qkTimes label{flex:1;margin:0;font-size:13px}.qkTimes label span{display:block;margin-bottom:2px}
+.qkTimes input{font-size:18px;font-weight:700;padding:6px 10px}.qkArrow{padding-bottom:10px;color:var(--mute)}
+.durOut{margin-top:6px}.durOut.bad{color:var(--bad);font-weight:700}
 .qkWhen{margin:10px 0 8px;font-size:15px}.qkWhen span{color:var(--mute)}
 .qkCheck{margin:10px 0 0;font-size:14px;min-height:1.2em}.qkCheck.ok{color:var(--ok)}.qkCheck.bad{color:var(--bad);font-weight:700}
 .qk .acts{margin-top:12px}
@@ -232,7 +237,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .lockBox input{text-align:center;font-size:28px;letter-spacing:10px;margin-top:10px}
 .lockBox .acts{justify-content:center}.lockBox .ghostBtn{color:#fff;border-color:rgba(255,255,255,.4)}.lockBox .err{color:#ffb4a6}
 .lockBox .primary{background:#fff;color:#1d2b64;border-color:#fff}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:12px;align-items:center;z-index:11;max-width:92vw;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:none;gap:10px;align-items:center;flex-wrap:wrap;z-index:11;font-size:15px}
+.toast span{flex:1 1 160px}.toast button{flex:none;white-space:nowrap}
 .toast button{min-height:36px;background:transparent;color:inherit;border-color:currentColor}
 @media(prefers-reduced-motion:no-preference){.panel{transition:transform .25s ease,visibility .25s}.blk:not(.lift){transition:box-shadow .15s}}
 </style>
@@ -262,10 +268,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <summary><span class="hOpen">📖 怎麼用？</span><span class="hClose">收起說明</span></summary>
     <div class="hBody">
       <p class="hHint">點標題看說明，再點一次收起。</p>
-      <details class="hi"><summary>先看示範</summary><div><button type="button" class="demoBtn" data-demo>載入示範資料</button> 看看排人、排課、撞期長什麼樣子。示範資料不會存起來，按「結束示範」就消失，也不會影響你排好的內容。</div></details>
-      <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、選多久，按儲存就好；要填更多（誰／哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
-      <details class="hi"><summary>填三樣</summary><div>標題、幾點、多久。時長不在按鈕裡就按「其他」自己填分鐘。打過的標題會自動帶入上次的時長和誰／哪裡。</div></details>
-      <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。表單裡也可以按 −5／+5 微調。</div></details>
+      <details class="hi" id="hiDemo"><summary>先看示範</summary><div><video class="demoVid" id="demoVid" src="demo.mp4" poster="demo-poster.jpg" controls playsinline muted preload="none" aria-label="排程表 30 秒示範影片"></video><p class="vidCap">30 秒看懂：點空白處新增、拖曳改時間、撞期提醒、交換時段。</p>想自己動手試試，按 <button type="button" class="demoBtn" data-demo>載入示範資料</button> 看看排人、排課、撞期長什麼樣子。示範資料不會存起來，按「結束示範」就消失，也不會影響你排好的內容。</div></details>
+      <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、確認開始和結束時間，按儲存就好；要填更多（誰／哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
+      <details class="hi"><summary>填三樣</summary><div>標題、開始時間、結束時間。改開始時間時，結束時間會跟著移動，長度不變。打過的標題會自動帶入上次的長度和誰／哪裡。</div></details>
+      <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。也可以在表單裡直接改結束時間。</div></details>
       <details class="hi"><summary>撞期會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
       <details class="hi"><summary>看一週或一個月</summary><div>上方切換「日／週／月」。月曆上點某一天就會打開那天。手機上左右滑可以換頁。</div></details>
       <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一個月～六個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一個月到六個月，撞期的那週會先跳過。新增時也可以在「頻率」直接選。<br>・<b>💬 異動通知</b>：時間改過（拖曳、修改、交換）之後，下方會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給同學或同事。刪除會產生取消通知，展延會列出所有日期。之後點那一格也能再複製。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
@@ -296,7 +302,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div id="banners"></div>
     <p class="status" id="status" hidden></p>
     <div class="demo" id="demo" hidden><span>👀 <b>示範模式</b>：Ben 和 Alice 同時上早班不算撞；王老師同時被排兩堂課會標紅。示範資料不會存起來，可以隨意拖拉試試。</span><button id="clearDemo" class="ghostBtn">結束示範</button></div>
-    <p class="emptyHint" id="emptyHint" hidden>點時間軸的空白處或「＋」就能新增，或先 <button type="button" data-demo class="linkBtn">看示範</button></p>
+    <p class="emptyHint" id="emptyHint" hidden>點時間軸的空白處或「＋」就能新增，或先 <button type="button" data-video class="linkBtn">▶ 看 30 秒影片</button> <button type="button" data-demo class="linkBtn">載入示範資料</button></p>
     <div class="swapBar" id="swapBar" hidden><span id="swapTxt"></span><button type="button" id="swapCancel">取消</button><span class="swLegend"><span><i style="outline:2px solid #6fd3a0"></i>可以直接換</span><span><i style="outline:2px dashed #ff7a63;background:repeating-linear-gradient(45deg,#ff7a6366 0 3px,transparent 3px 6px)"></i>換了會撞期</span></span></div>
     <div id="board"></div>
     <div class="below" id="below">
@@ -352,14 +358,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <input id="fName" list="nameList" required placeholder="例如：早班、鋼琴課、週會、王先生剪髮">
       <datalist id="nameList"></datalist>
       <p class="hint" id="nameHint" hidden></p>
+      <label for="fDate">哪天</label><input type="date" id="fDate" required>
       <div class="row">
-        <div><label for="fDate">哪天</label><input type="date" id="fDate" required></div>
-        <div><label for="fStart">幾點</label><input type="time" id="fStart" step="60" required></div>
+        <div><label for="fStart">開始</label><input type="time" id="fStart" step="60" required></div>
+        <div><label for="fEnd">結束</label><input type="time" id="fEnd" step="60" required></div>
       </div>
-      <label>多久</label>
-      <div class="chips" id="chips"></div>
-      <div class="step"><button type="button" id="durMinus" aria-label="減 5 分鐘">−5</button><output id="durOut"></output><button type="button" id="durPlus" aria-label="加 5 分鐘">+5</button></div>
-      <div id="customDur" style="margin-top:8px;display:none;gap:8px;align-items:center"><input type="number" id="fDur" min="1" step="1" inputmode="numeric" style="width:120px" aria-label="自訂分鐘數"><span>分鐘</span></div>
+      <p class="hint durOut" id="durOut"></p>
+      <input type="hidden" id="fDur">
       <label for="fRes">誰／哪裡（選填，可填多個）</label>
       <input id="fRes" placeholder="例如：Ben　或　王老師、琴房A、小明">
       <div class="chips tagSug" id="tagSug"></div>
@@ -394,7 +399,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <form id="qkForm" autocomplete="off">
     <input id="qkName" list="nameList" placeholder="標題，例如：鋼琴課、早班" aria-label="標題">
     <p class="qkWhen" id="qkWhen"></p>
-    <div class="chips" id="qkDur"></div>
+    <div class="qkTimes"><label><span>開始</span><input type="time" id="qkStart" step="60"></label><span class="qkArrow" aria-hidden="true">→</span><label><span>結束</span><input type="time" id="qkEnd" step="60"></label></div>
     <p class="qkCheck" id="qkCheck"></p>
     <div class="acts"><button type="submit" class="primary">儲存</button><button type="button" id="qkMore" class="ghostBtn">更多選項</button></div>
   </form>
@@ -693,10 +698,9 @@ function renderBelow(){
 
 /* ---------- form ---------- */
 function renderChips(){
-  const custom=!DURS.includes(durSel);
-  $('chips').innerHTML=DURS.map(m=>`<button type="button" data-m="${m}" class="${m===durSel?'on':''}">${durLabel(m)}</button>`).join('')+`<button type="button" data-m="other" class="${custom?'on':''}">其他${custom&&durSel?' · '+durSel+' 分':''}</button>`;
-  $('customDur').style.display=custom?'flex':'none';
-  $('durOut').textContent=durSel?durLabel(durSel)+(tm($('fStart').value||'0:0')?' · 到 '+ts(tm($('fStart').value)+durSel):''):'—';
+  const d=+$('fDur').value||durSel||60;
+  if($('fStart').value)$('fEnd').value=ts(Math.min(tm($('fStart').value)+d,24*60-1));
+  $('durOut').classList.remove('bad');$('durOut').textContent=$('fStart').value?`共 ${durLabel(d)}`:'';
 }
 function draft(){return{id:editId||'__new',res:normTags($('fRes').value),date:$('fDate').value,start:$('fStart').value,dur:+$('fDur').value||0}}
 const why=(x,y)=>{const sh=sharedTags(x,y);return sh.length?sh.map(esc).join('、')+' 已經排了':''};
@@ -750,7 +754,7 @@ function quickAdd(){
 /* ---------- quick card (tap an empty slot) ---------- */
 let QK=null;
 function openQuick(min,dur,date,x,y){
-  QK={date:date||day,min,dur:dur||60,res:'',phone:'',hint:'',pre:''};
+  QK={at:Date.now(),date:date||day,min,dur:dur||60,res:'',phone:'',hint:'',pre:''};
   $('qkName').value='';renderQuick();
   const box=$('qk'),sc=$('qkScrim');box.hidden=false;sc.hidden=false;
   const sheet=innerWidth<600;box.classList.toggle('sheet',sheet);sc.classList.toggle('dim',sheet);
@@ -768,15 +772,18 @@ function quickGhost(){let g=document.getElementById('qkGhost');if(!QK){if(g)g.re
 function renderQuick(){
   if(!QK)return;
   const x={id:'__new',name:$('qkName').value.trim(),res:QK.res,date:QK.date,start:ts(QK.min),dur:QK.dur};
-  $('qkWhen').innerHTML=`${mdw(QK.date)} <b>${ts(QK.min)}–${ts(QK.min+QK.dur)}</b>${QK.res?` <span>· ${esc(QK.res)}</span>`:''}`;
-  const custom=!DURS.includes(QK.dur);
-  $('qkDur').innerHTML=DURS.map(m=>`<button type="button" data-q="${m}" class="${m===QK.dur?'on':''}">${durLabel(m)}</button>`).join('')+(custom?`<button type="button" class="on">${durLabel(QK.dur)}</button>`:'');
+  $('qkWhen').innerHTML=`${mdw(QK.date)}${QK.res?` <span>· ${esc(QK.res)}</span>`:''}`;
+  if(document.activeElement!==$('qkStart'))$('qkStart').value=ts(QK.min);
+  if(document.activeElement!==$('qkEnd'))$('qkEnd').value=ts(Math.min(QK.min+QK.dur,24*60-1));
   quickGhost();
   const hard=clashes(x,items()).hard;
+  if(QK.bad){$('qkCheck').className='qkCheck bad';$('qkCheck').textContent=QK.bad;return}
   $('qkCheck').className='qkCheck '+(hard.length?'bad':'ok');
-  $('qkCheck').textContent=hard.length?`⚠ 會跟 ${hard.map(y=>y.name+' '+y.start).join('、')} 撞期`:(QK.hint||'✓ 這個時段沒問題');
+  const durTxt=`共 ${durLabel(QK.dur)}`;
+  $('qkCheck').textContent=hard.length?`⚠ 會跟 ${hard.map(y=>y.name+' '+y.start).join('、')} 撞期`:(QK.hint?QK.hint:'✓ '+durTxt+'，這個時段沒問題');
 }
-$('qkDur').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b&&QK){QK.dur=+b.dataset.q;renderQuick()}});
+$('qkStart').addEventListener('input',()=>{if(!QK||!$('qkStart').value)return;QK.min=tm($('qkStart').value);$('qkEnd').value=ts(Math.min(QK.min+QK.dur,24*60-1));QK.bad='';renderQuick()});
+$('qkEnd').addEventListener('input',()=>{if(!QK||!$('qkEnd').value)return;const d=tm($('qkEnd').value)-QK.min;if(d<=0){QK.bad='結束時間要晚於開始時間'}else{QK.dur=d;QK.bad=''}renderQuick()});
 $('qkName').addEventListener('input',()=>{
   if(!QK)return;const n=$('qkName').value.trim();
   if(n&&n!==QK.pre){const past=store.items.filter(y=>y.name===n).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start))[0];
@@ -789,9 +796,9 @@ function quickToForm(){
   durSel=q.dur;$('fDur').value=q.dur;$('fRes').value=q.res;if(q.phone)$('fPhone').value=q.phone;prefilledFor=$('fName').value;
   renderChips();renderCheck();renderTagSug();
 }
-$('qkForm').addEventListener('submit',e=>{e.preventDefault();if(!QK)return;if(!$('qkName').value.trim()){$('qkName').focus();$('qkCheck').className='qkCheck bad';$('qkCheck').textContent='先填標題';return}quickToForm();closeQuick();submitForm()});
+$('qkForm').addEventListener('submit',e=>{e.preventDefault();if(!QK)return;if(QK.bad){$('qkEnd').focus();return}if(!$('qkName').value.trim()){$('qkName').focus();$('qkCheck').className='qkCheck bad';$('qkCheck').textContent='先填標題';return}quickToForm();closeQuick();submitForm()});
 $('qkMore').onclick=()=>{if(!QK)return;quickToForm();closeQuick();openPanel(false)};
-$('qkScrim').addEventListener('click',closeQuick);
+$('qkScrim').addEventListener('click',()=>{if(QK&&Date.now()-QK.at<450)return;closeQuick()});
 
 /* ---------- overlap dialog ---------- */
 let mHandlers={};
@@ -815,7 +822,8 @@ function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').v
 function submitForm(){
   const base=readForm();
   if(!base.name){$('fName').focus();toast('先填「標題」');return}
-  if(!base.date||!base.start||!base.dur)return;
+  if(!base.date||!base.start)return;
+  if(!(base.dur>0)||(tm($('fEnd').value)<=tm(base.start))){$('fEnd').focus();toast('結束時間要晚於開始時間');return}
   const[reps,iv]=repOf(),x={...base,id:editId||'__new'};let hard=[];
   for(let i=0;i<reps;i++)hard.push(...clashes({...x,date:addDays(x.date,i*iv)},items()).hard);
   if(hard.length)askOverlap(x,hard,{onOk:()=>saveBase(base,reps,iv),onFree:f=>{$('fStart').value=ts(f);renderCheck();submitForm()},onCancel:()=>$('fStart').focus()});
@@ -923,14 +931,13 @@ function renderTagSug(){
 $('fRes').addEventListener('input',renderTagSug);
 $('tagSug').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const t=b.dataset.tag,cur=tagsOf({res:$('fRes').value});
   $('fRes').value=(cur.includes(t)?cur.filter(x=>x!==t):[...cur,t]).join('、');renderTagSug();renderCheck()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;
-  if(b.dataset.m==='other'){durSel=DURS.includes(durSel)?0:durSel;$('fDur').value=durSel||'';renderChips();$('fDur').focus()}
-  else{durSel=+b.dataset.m;$('fDur').value=durSel;renderChips()}
-  renderCheck()});
-const stepDur=n=>{durSel=Math.max(1,(+$('fDur').value||durSel||60)+n);$('fDur').value=durSel;renderChips();renderCheck()};
-$('durMinus').onclick=()=>stepDur(-5);$('durPlus').onclick=()=>stepDur(5);
 $('fStart').addEventListener('input',renderChips);
-$('fDur').addEventListener('input',()=>{const v=Math.round(+$('fDur').value);if(v>0){durSel=v;renderChips()}});
+$('fEnd').addEventListener('input',()=>{
+  if(!$('fStart').value||!$('fEnd').value)return;
+  const d=tm($('fEnd').value)-tm($('fStart').value);
+  if(d<=0){$('durOut').textContent='結束時間要晚於開始時間';$('durOut').classList.add('bad');return}
+  durSel=d;$('fDur').value=d;$('durOut').classList.remove('bad');$('durOut').textContent=`共 ${durLabel(d)}`;renderCheck();
+});
 
 /* ---------- pointer: tap, drag to move/resize, drag to create ---------- */
 const board=$('board');let P=null,ghost=null,suppressSwipe=false;
@@ -1285,6 +1292,12 @@ $('fbCopy').onclick=async()=>{const t=$('fbText').value;try{await navigator.clip
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){hide();btn.focus()}});
  $('privMore').onclick=()=>{hide();const d=document.querySelector('details.set');if(d)d.open=true;$('privFull').scrollIntoView({behavior:'smooth',block:'start'})};
 }
+
+/* ---------- demo video ---------- */
+document.addEventListener('click',e=>{if(!e.target.closest('[data-video]'))return;e.preventDefault();
+  $('help').open=true;$('hiDemo').open=true;const v=$('demoVid');v.scrollIntoView({behavior:'smooth',block:'center'});
+  try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}});
+$('help').addEventListener('toggle',()=>{if(!$('help').open){try{$('demoVid').pause()}catch(_){}}});
 showLockState();showLastBk();renderBanners();
 if(lockInfo())lockNow();
 }
