@@ -181,7 +181,7 @@ details.set summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;
 .swapBar span{flex:1 1 200px}.swapBar button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);min-height:40px}
 .swOk{outline:2px solid var(--ok);outline-offset:1px}
 .swBad{outline:2px dashed var(--bad);outline-offset:1px;background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--bad) 22%,transparent) 0 6px,transparent 6px 12px)!important}
-.blk.swBad::after{content:"換了會撞";position:absolute;right:4px;top:3px;font-size:12px;font-weight:700;background:var(--bad);color:#fff;border-radius:6px;padding:0 5px;line-height:18px}
+.blk.swBad::after{content:"換了會撞期";position:absolute;right:4px;top:3px;font-size:12px;font-weight:700;background:var(--bad);color:#fff;border-radius:6px;padding:0 5px;line-height:18px}
 .blk.cmp.swBad::after,.blk.xs.swBad::after{content:"⚠";padding:0 3px}
 .swLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.9;flex-basis:100%}
 .swLegend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
@@ -208,6 +208,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .qkScrim{position:fixed;inset:0;z-index:8;background:transparent}.qkScrim.dim{background:rgba(10,14,30,.35)}
 .blk.cmp{cursor:grab}
 .betaTag{font-size:14px;vertical-align:middle;background:#ffd75e;color:#1d2b64;border-radius:999px;padding:2px 10px;font-weight:700}
+.privWrap{position:relative;margin-top:8px;max-width:100%}
+.privBtn{background:transparent!important;border:0!important;color:#fff!important;font-size:14px!important;min-height:36px!important;padding:0 4px!important;display:inline-flex;align-items:center;gap:6px;opacity:.95;text-align:start;cursor:pointer;border-radius:8px!important}
+.privBtn:hover,.privBtn[aria-expanded=true]{background:rgba(255,255,255,.12)!important}
+.privKey{font-size:16px}.privI{font-size:13px;opacity:.75}
+.privPop{position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:min(380px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.3);padding:14px 16px;font-size:14px;line-height:1.6}
+.privPop::before{content:"";position:absolute;left:14px;top:-7px;width:12px;height:12px;background:var(--bg);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.privPop h3{margin:0 0 6px;font-size:16px}.privPop h4{margin:10px 0 2px;font-size:14px}
+.privPop ul{margin:0;padding-inline-start:18px}.privPop li{margin:2px 0}.privPop p{margin:2px 0 0}
+.privWarn{color:var(--mute);font-size:13px;margin-top:8px!important}
+.privMore{margin-top:8px;min-height:36px!important;font-size:14px!important;padding:0 12px!important;border-radius:999px!important}
 .privacy{margin:8px 0 0;font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fbBtn{min-height:40px!important;font-size:15px!important;padding:0 14px!important;border-radius:999px!important}
 .sh{margin:22px 0 6px;font-size:16px}
@@ -230,8 +240,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <body>
 <header class="band"><div class="wrap">
   <h1>排程表 <span class="betaTag">Beta</span></h1>
-  <p class="sub">排人、排課、排事情都可以。點一下就排，拖一下就改，撞到會先提醒。</p>
-  <p class="privacy">🔒 資料只存在您自己的裝置，其他人看不到。</p>
+  <p class="sub">排人、排課、排事情都可以。點一下就排，拖一下就改，撞期會先提醒。</p>
+  <div class="privWrap" id="privWrap">
+    <button type="button" class="privBtn" id="privBtn" aria-expanded="false" aria-controls="privPop"><span class="privKey" aria-hidden="true">🔒</span>資料只存在您自己的裝置，其他人看不到。<span class="privI" aria-hidden="true">ⓘ</span></button>
+    <div class="privPop" id="privPop" role="region" aria-label="隱私說明" hidden>
+      <h3>您的資料存在哪裡？</h3>
+      <ul>
+        <li>排程只存在<b>這台裝置的瀏覽器</b>裡，不會上傳到任何伺服器。</li>
+        <li>開發者和網站都<b>收不到、也看不到</b>您的資料。</li>
+        <li>沒有帳號、沒有追蹤、沒有廣告。</li>
+        <li>手機和電腦的資料各自獨立；換裝置請用備份檔搬過去。</li>
+      </ul>
+      <h4>想自己確認？</h4>
+      <p>打開排程表後，把裝置切到<b>飛航模式</b>，照樣可以新增、修改。沒有網路也能用，代表資料沒有送到任何地方。</p>
+      <p class="privWarn">清除瀏覽器資料、或很久沒打開，資料可能會不見，請定期到「設定與備份」匯出備份。</p>
+      <button type="button" class="privMore" id="privMore">完整隱私說明 ›</button>
+    </div>
+  </div>
   <div class="hrow">
   <details class="help" id="help">
     <summary><span class="hOpen">📖 怎麼用？</span><span class="hClose">收起說明</span></summary>
@@ -241,9 +266,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、選多久，按儲存就好；要填更多（誰／哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
       <details class="hi"><summary>填三樣</summary><div>標題、幾點、多久。時長不在按鈕裡就按「其他」自己填分鐘。打過的標題會自動帶入上次的時長和誰／哪裡。</div></details>
       <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。表單裡也可以按 −5／+5 微調。</div></details>
-      <details class="hi"><summary>撞到會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
+      <details class="hi"><summary>撞期會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
       <details class="hi"><summary>看一週或一個月</summary><div>上方切換「日／週／月」。月曆上點某一天就會打開那天。手機上左右滑可以換頁。</div></details>
-      <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一個月～六個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一個月到六個月，撞到別人的那週會先跳過。新增時也可以在「頻率」直接選。<br>・<b>💬 異動通知</b>：時間改過（拖曳、修改、交換）之後，下方會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給同學或同事。刪除會產生取消通知，展延會列出所有日期。之後點那一格也能再複製。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
+      <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一個月～六個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一個月到六個月，撞期的那週會先跳過。新增時也可以在「頻率」直接選。<br>・<b>💬 異動通知</b>：時間改過（拖曳、修改、交換）之後，下方會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給同學或同事。刪除會產生取消通知，展延會列出所有日期。之後點那一格也能再複製。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
       <details class="hi"><summary>誰／哪裡</summary><div>填這件事牽涉到的人或地方，可以填好幾個，用逗號或「、」分開。同一時間<b>有同一個人或同一個地方</b>才算撞；都沒填就當作只有一個位子。<br>・排人：標題「早班」，誰填「Ben」→ Ben 和 Alice 同時上班不算撞。<br>・排課：標題「鋼琴課」，填「王老師、琴房A」→ 老師或教室被排兩堂就警告。<br>・排事情：標題「週會」，填「Ben、Alice」→ 檢查兩人當時有沒有空。</div></details>
       <details class="hi"><summary>跳到某天</summary><div>點上方的日期標題（▾）可以直接選日期。一週從週日或週一開始，可在「設定與備份」改。</div></details>
       <details class="hi"><summary>交換時段</summary><div>點 Ben 那格 →「⇄ 與別人交換時段」→ 再點 Alice 那格（可以先換到別天、別週）→ 確認。兩人的日期和時間會對調。</div></details>
@@ -272,7 +297,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <p class="status" id="status" hidden></p>
     <div class="demo" id="demo" hidden><span>👀 <b>示範模式</b>：Ben 和 Alice 同時上早班不算撞；王老師同時被排兩堂課會標紅。示範資料不會存起來，可以隨意拖拉試試。</span><button id="clearDemo" class="ghostBtn">結束示範</button></div>
     <p class="emptyHint" id="emptyHint" hidden>點時間軸的空白處或「＋」就能新增，或先 <button type="button" data-demo class="linkBtn">看示範</button></p>
-    <div class="swapBar" id="swapBar" hidden><span id="swapTxt"></span><button type="button" id="swapCancel">取消</button><span class="swLegend"><span><i style="outline:2px solid #6fd3a0"></i>可以直接換</span><span><i style="outline:2px dashed #ff7a63;background:repeating-linear-gradient(45deg,#ff7a6366 0 3px,transparent 3px 6px)"></i>換了會撞到別人</span></span></div>
+    <div class="swapBar" id="swapBar" hidden><span id="swapTxt"></span><button type="button" id="swapCancel">取消</button><span class="swLegend"><span><i style="outline:2px solid #6fd3a0"></i>可以直接換</span><span><i style="outline:2px dashed #ff7a63;background:repeating-linear-gradient(45deg,#ff7a6366 0 3px,transparent 3px 6px)"></i>換了會撞期</span></span></div>
     <div id="board"></div>
     <div class="below" id="below">
       <h3>這天的空檔</h3>
@@ -306,11 +331,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <h4 class="sh">🧹 清除資料</h4>
       <p class="hint" style="margin-top:0">換裝置或不用了，可以把這台裝置上的排程、設定和密碼鎖全部清掉。清掉之後無法復原，建議先匯出備份。</p>
       <div class="acts"><button type="button" id="wipe" class="del" style="padding:0 16px;border:1px solid var(--bad)">清除這台裝置上的全部資料</button></div>
-      <h4 class="sh">隱私說明</h4>
+      <h4 class="sh" id="privFull">隱私說明</h4>
       <ul class="hint plist">
         <li>所有排程只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器。手機、平板、電腦都一樣。</li>
         <li>手機和電腦的資料各自獨立、不會互通；想換到另一台裝置使用，請用備份檔搬過去。</li>
         <li>網站只負責把這個工具的畫面送到你的裝置，收不到、也看不到任何人的資料。</li>
+        <li>想自己確認：打開排程表後切到飛航模式，照樣可以新增、修改，代表資料沒有送到任何地方。</li>
         <li>沒有帳號、沒有追蹤、沒有廣告。</li>
         <li>密碼鎖是防止別人翻看手機；備份檔則是真正加密的。</li>
         <li>清除瀏覽器資料、或 iPhone 上很久沒打開，資料可能會不見，請定期匯出備份。</li>
@@ -431,7 +457,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <label>多久一次</label>
   <div class="chips" id="rollIv"><button type="button" data-iv="7">每週</button><button type="button" data-iv="14">隔週</button></div>
   <ul class="rollList" id="rollList"></ul>
-  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="rollSkip" style="width:20px;min-height:20px"> 撞到別人的那週先跳過</label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="rollSkip" style="width:20px;min-height:20px"> 撞期的那週先跳過</label>
   <div class="acts"><button type="button" id="rollOk" class="primary">排入</button><button type="button" id="rollNo" class="ghostBtn">取消</button></div>
 </div></div>
 <div class="modal" id="msgDlg" role="dialog" aria-modal="true" aria-labelledby="msgTitle"><div class="dlg">
@@ -677,11 +703,11 @@ const why=(x,y)=>{const sh=sharedTags(x,y);return sh.length?sh.map(esc).join('�
 const fmtY=(y,x)=>`${esc(y.name)}（${y.date===x.date?'':md(y.date)+' '}${y.start}–${ts(span(y)[1])}${why(x,y)?'，'+why(x,y):''}）`;
 function renderCheck(){
   const x=draft(),box=$('check');
-  if(!x.date||!x.start||!x.dur){box.className='check';box.innerHTML='選好時間，這裡會告訴你有沒有撞到。';return}
+  if(!x.date||!x.start||!x.dur){box.className='check';box.innerHTML='選好時間，這裡會告訴你有沒有撞期。';return}
   const[reps,iv]=repOf(),all=items();let hard=[],soft=[];
   for(let i=0;i<reps;i++){const c=clashes({...x,date:addDays(x.date,i*iv)},all);hard.push(...c.hard);soft.push(...c.soft)}
   const end=ts(tm(x.start)+x.dur),outside=tm(x.start)<tm(S().open)||tm(x.start)+x.dur>tm(S().close);
-  if(hard.length){box.className='check bad';box.innerHTML=`<b>會撞到 ${hard.length} 筆：</b>${hard.map(y=>fmtY(y,x)).join('、')}`}
+  if(hard.length){box.className='check bad';box.innerHTML=`<b>跟 ${hard.length} 筆撞期：</b>${hard.map(y=>fmtY(y,x)).join('、')}`}
   else if(soft.length){box.className='check warn';box.innerHTML=`<b>可以排，但有點緊：</b>和 ${soft.map(y=>fmtY(y,x)).join('、')} 之間不到 ${S().buffer} 分鐘。`}
   else{box.className='check ok';box.innerHTML=`<b>這個時段沒問題</b> ${x.start}–${end}${reps>1?`，${reps} 次都空著`:''}`}
   if(outside)box.innerHTML+=`<br><span style="color:var(--warn)">超出時間軸 ${S().open}–${S().close}</span>`;
@@ -748,7 +774,7 @@ function renderQuick(){
   quickGhost();
   const hard=clashes(x,items()).hard;
   $('qkCheck').className='qkCheck '+(hard.length?'bad':'ok');
-  $('qkCheck').textContent=hard.length?`⚠ 會撞到 ${hard.map(y=>y.name+' '+y.start).join('、')}`:(QK.hint||'✓ 這個時段沒問題');
+  $('qkCheck').textContent=hard.length?`⚠ 會跟 ${hard.map(y=>y.name+' '+y.start).join('、')} 撞期`:(QK.hint||'✓ 這個時段沒問題');
 }
 $('qkDur').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b&&QK){QK.dur=+b.dataset.q;renderQuick()}});
 $('qkName').addEventListener('input',()=>{
@@ -771,7 +797,7 @@ $('qkScrim').addEventListener('click',closeQuick);
 let mHandlers={};
 function askOverlap(x,hard,h){
   const end=ts(tm(x.start)+x.dur);
-  $('mBody').innerHTML=`<p style="margin:0">${esc(x.name)} ${mdw(x.date)} ${x.start}–${end} 會撞到：</p><ul>${hard.map(y=>`<li>${esc(y.name)}　${md(y.date)} ${y.start}–${ts(span(y)[1])}${y.res?' · '+esc(y.res):''}</li>`).join('')}</ul>`;
+  $('mBody').innerHTML=`<p style="margin:0">${esc(x.name)} ${mdw(x.date)} ${x.start}–${end} 會跟以下撞期：</p><ul>${hard.map(y=>`<li>${esc(y.name)}　${md(y.date)} ${y.start}–${ts(span(y)[1])}${y.res?' · '+esc(y.res):''}</li>`).join('')}</ul>`;
   const f=freeSlot(x,items());
   $('mFree').hidden=f==null;if(f!=null)$('mFree').textContent='改到 '+ts(f)+' 排進去';
   mHandlers={ok:h.onOk,free:()=>h.onFree(f),cancel:h.onCancel||(()=>{})};
@@ -833,7 +859,7 @@ function renderRoll(){
   document.querySelectorAll('#rollN button').forEach(b=>b.classList.toggle('on',+b.dataset.n===roll.n));
   document.querySelectorAll('#rollIv button').forEach(b=>b.classList.toggle('on',+b.dataset.iv===roll.iv));
   const plan=rollPlan(),bad=plan.filter(p=>p.hard.length).length;
-  $('rollList').innerHTML=plan.map(p=>`<li class="${p.hard.length?'rb':''}">${mdw(p.n.date)} ${p.n.start}${p.hard.length?` <span>⚠ 撞到 ${p.hard.map(y=>esc(y.name)).join('、')}${roll.skip?'，這週跳過':''}</span>`:' <span class="rk">✓</span>'}</li>`).join('');
+  $('rollList').innerHTML=plan.map(p=>`<li class="${p.hard.length?'rb':''}">${mdw(p.n.date)} ${p.n.start}${p.hard.length?` <span>⚠ 跟 ${p.hard.map(y=>esc(y.name)).join('、')} 撞期${roll.skip?'，這週跳過':''}</span>`:' <span class="rk">✓</span>'}</li>`).join('');
   const cnt=roll.skip?plan.length-bad:plan.length;
   $('rollOk').textContent=`展延 ${cnt} 次`;$('rollOk').disabled=!cnt;
   $('rollOk').classList.toggle('danger',!roll.skip&&bad>0);
@@ -1027,7 +1053,7 @@ function swapIssues(aId,bId){
   const a=items().find(y=>y.id===aId),b=items().find(y=>y.id===bId);if(!a||!b)return [];
   const na={...a,date:b.date,start:b.start,dur:b.dur},nb={...b,date:a.date,start:a.start,dur:a.dur};
   const rest=items().filter(y=>y.id!==a.id&&y.id!==b.id);
-  return [...clashes(na,[...rest,nb]).hard.map(y=>`${a.name} 會撞到 ${y.name} ${y.start}–${ts(span(y)[1])}`),...clashes(nb,[...rest,na]).hard.map(y=>`${b.name} 會撞到 ${y.name} ${y.start}–${ts(span(y)[1])}`)];
+  return [...clashes(na,[...rest,nb]).hard.map(y=>`${a.name} 會跟 ${y.name} ${y.start}–${ts(span(y)[1])} 撞期`),...clashes(nb,[...rest,na]).hard.map(y=>`${b.name} 會跟 ${y.name} ${y.start}–${ts(span(y)[1])} 撞期`)];
 }
 function markSwap(){
   if(!swapSrc)return;
@@ -1045,7 +1071,7 @@ function askSwap(aId,bId){
   const rest=items().filter(y=>y.id!==a.id&&y.id!==b.id);
   const ca=clashes(na,[...rest,nb]).hard,cb=clashes(nb,[...rest,na]).hard;
   $('swBody').innerHTML=`<div class="swl"><b>${esc(a.name)}</b><br>${slotTxt(a)} → <b>${slotTxt(na)}</b></div><div class="swl"><b>${esc(b.name)}</b><br>${slotTxt(b)} → <b>${slotTxt(nb)}</b></div>`+
-    ((ca.length||cb.length)?`<p style="color:var(--bad);font-weight:700;margin:8px 0 0">注意：交換後 ${[...ca.map(y=>esc(a.name)+' 會撞到 '+esc(y.name)),...cb.map(y=>esc(b.name)+' 會撞到 '+esc(y.name))].join('、')}</p>`:'<p class="hint">交換後沒有其他重疊。標題、誰／哪裡和備註都留在原本那筆，只交換日期和時間。</p>');
+    ((ca.length||cb.length)?`<p style="color:var(--bad);font-weight:700;margin:8px 0 0">注意：交換後 ${[...ca.map(y=>esc(a.name)+' 會跟 '+esc(y.name)+' 撞期'),...cb.map(y=>esc(b.name)+' 會跟 '+esc(y.name)+' 撞期')].join('、')}</p>`:'<p class="hint">交換後沒有其他重疊。標題、誰／哪裡和備註都留在原本那筆，只交換日期和時間。</p>');
   $('swOk').textContent=(ca.length||cb.length)?'還是要交換':'確定交換';$('swOk').classList.toggle('danger',!!(ca.length||cb.length));
   swapPair=[a.id,b.id];$('swapDlg').classList.add('on');$('swOk').focus();
 }
@@ -1247,6 +1273,18 @@ $('fbOpen').onclick=()=>{$('fbText').value=FB;$('fbDlg').classList.add('on')};
 $('fbNo').onclick=()=>$('fbDlg').classList.remove('on');
 $('fbCopy').onclick=async()=>{const t=$('fbText').value;try{await navigator.clipboard.writeText(t);toast('已複製，貼到 LINE 傳給朋友')}catch(e){$('fbText').select();toast('請長按全選後複製')}};
 
+
+/* ---------- privacy popover: hover with a mouse, tap on a phone ---------- */
+{const btn=$('privBtn'),pop=$('privPop'),wrap=$('privWrap');let hideT=null,pinned=false;
+ const show=()=>{clearTimeout(hideT);pop.hidden=false;btn.setAttribute('aria-expanded','true')};
+ const hide=()=>{pop.hidden=true;btn.setAttribute('aria-expanded','false');pinned=false};
+ wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show()});
+ wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned)hideT=setTimeout(hide,250)});
+ btn.addEventListener('click',()=>{if(pop.hidden){show();pinned=true}else if(pinned)hide();else pinned=true});
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!wrap.contains(e.target))hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){hide();btn.focus()}});
+ $('privMore').onclick=()=>{hide();const d=document.querySelector('details.set');if(d)d.open=true;$('privFull').scrollIntoView({behavior:'smooth',block:'start'})};
+}
 showLockState();showLastBk();renderBanners();
 if(lockInfo())lockNow();
 }
