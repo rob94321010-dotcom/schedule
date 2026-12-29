@@ -194,7 +194,9 @@ details.set summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;
 .rollList li span{font-size:14px}.rollList .rb{background:var(--badBg)}.rollList .rb span{color:var(--bad);font-weight:700}.rollList .rk{color:var(--ok);font-weight:700}
 button:disabled{opacity:.5;cursor:not-allowed}
 .tagSug{margin-top:6px}.tagSug button{min-height:34px;font-size:13px;padding:0 10px}.tagSug button.on{background:var(--ac,var(--band));border-color:var(--ac,var(--band));color:#fff}
-.demoVid{display:block;width:100%;max-width:320px;aspect-ratio:390/844;max-height:70vh;border-radius:14px;background:#0f1428;margin:4px 0 6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hVid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin:8px 0 10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.15)}
+.hVidTxt{flex:1 1 220px}.hVidTxt h3{margin:4px 0 6px;font-size:18px}.hVidTxt p{margin:0 0 8px;font-size:15px}.hNote{font-size:13px!important;opacity:.8}
+.demoVid{display:block;flex:0 0 auto;width:100%;max-width:260px;aspect-ratio:390/844;max-height:70vh;border-radius:14px;background:#0f1428;margin:4px 0 6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .vidCap{margin:0 0 8px;font-size:14px;opacity:.9}
 .emptyHint{margin:0 0 12px;font-size:15px;color:var(--mute)}
 .linkBtn{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--ink);border-color:var(--line);background:var(--panel)}
@@ -265,11 +267,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
   <div class="hrow">
   <details class="help" id="help">
-    <summary><span class="hOpen">📖 怎麼用？</span><span class="hClose">收起說明</span></summary>
+    <summary><span class="hOpen">📖 使用說明（與示範影片）</span><span class="hClose">收起說明</span></summary>
     <div class="hBody">
-      <p class="hHint">點標題看說明，再點一次收起。</p>
-      <details class="hi" id="hiDemo"><summary>先看示範</summary><div><video class="demoVid" id="demoVid" src="demo.mp4" poster="demo-poster.jpg" controls playsinline muted preload="none" aria-label="排程表 30 秒示範影片"></video><p class="vidCap">30 秒看懂：點空白處新增、拖曳改時間、撞期提醒、交換時段。</p>想自己動手試試，按 <button type="button" class="demoBtn" data-demo>載入示範資料</button> 看看排人、排課、撞期長什麼樣子。示範資料不會存起來，按「結束示範」就消失，也不會影響你排好的內容。</div></details>
-      <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、確認開始和結束時間，按儲存就好；要填更多（誰／哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
+      <div class="hVid">
+        <video class="demoVid" id="demoVid" src="demo.mp4" poster="demo-poster.jpg" controls playsinline muted preload="none" aria-label="排程表 30 秒示範影片"></video>
+        <div class="hVidTxt">
+          <h3>30 秒看懂怎麼用</h3>
+          <p>點空白處新增、拖曳改時間、撞期提醒、交換時段，都在影片裡。</p>
+          <p>想自己動手試試：<button type="button" class="demoBtn" data-demo>載入示範資料</button></p>
+          <p class="hNote">示範資料不會存起來，按「結束示範」就消失，也不會影響你排好的內容。</p>
+        </div>
+      </div>
+      <p class="hHint">各功能的文字說明：點標題展開，再點一次收起。</p>
+            <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、確認開始和結束時間，按儲存就好；要填更多（誰／哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
       <details class="hi"><summary>填三樣</summary><div>標題、開始時間、結束時間。改開始時間時，結束時間會跟著移動，長度不變。打過的標題會自動帶入上次的長度和誰／哪裡。</div></details>
       <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。也可以在表單裡直接改結束時間。</div></details>
       <details class="hi"><summary>撞期會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
@@ -1295,7 +1305,7 @@ $('fbCopy').onclick=async()=>{const t=$('fbText').value;try{await navigator.clip
 
 /* ---------- demo video ---------- */
 document.addEventListener('click',e=>{if(!e.target.closest('[data-video]'))return;e.preventDefault();
-  $('help').open=true;$('hiDemo').open=true;const v=$('demoVid');v.scrollIntoView({behavior:'smooth',block:'center'});
+  $('help').open=true;const v=$('demoVid');v.scrollIntoView({behavior:'smooth',block:'center'});
   try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}});
 $('help').addEventListener('toggle',()=>{if(!$('help').open){try{$('demoVid').pause()}catch(_){}}});
 showLockState();showLastBk();renderBanners();
