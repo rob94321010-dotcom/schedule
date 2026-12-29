@@ -500,7 +500,8 @@ const ts=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const WD=['日','一','二','三','四','五','六'];
-const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()};
+const CY=new Date().getFullYear();
+const md=s=>{const d=pd(s);return (d.getFullYear()!==CY?d.getFullYear()+'/':'')+(d.getMonth()+1)+'/'+d.getDate()};
 const mdw=s=>md(s)+'（週'+WD[pd(s).getDay()]+'）';
 const durLabel=m=>m<60?m+' 分':m%60?(m%60===30?Math.floor(m/60)+' 小時半':Math.floor(m/60)+' 小時 '+m%60+' 分'):m/60+' 小時';
 const narrow=()=>innerWidth<900;
@@ -820,9 +821,10 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal'){closeModal();m
 const stepD=(d,k,iv)=>iv===30?addMonths(d,k):addDays(d,k*iv);
 const freqName=iv=>iv===30?'每個月':iv===14?'每半個月':'每週';
 function syncRep(){
-  const iv=+$('fFreq').value,rep=Math.max(1,Math.min(60,Math.round(+$('fCount').value)||1)),n=rep+1;
+  const raw=Math.round(+$('fCount').value)||1,iv=+$('fFreq').value,rep=Math.max(1,Math.min(60,raw)),n=rep+1;
+  if(raw>60)$('fCount').value=60;
   $('fRepRow').hidden=!iv;$('fRep').value=iv?`${n}:${iv}`:'1:7';
-  if(iv&&$('fDate').value)$('fRepEnd').textContent=`共 ${n} 次，最後一次：${mdw(stepD($('fDate').value,rep,iv))}`;
+  if(iv&&$('fDate').value)$('fRepEnd').textContent=`共 ${n} 次，最後一次：${mdw(stepD($('fDate').value,rep,iv))}${raw>60?'（最多再重複 60 次）':''}`;
 }
 function repOf(){if(editId)return[1,7];const[n,i]=($('fRep').value||'1:7').split(':').map(Number);return[n||1,i||7]}
 function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').value),phone:$('fPhone').value.trim(),date:$('fDate').value,start:$('fStart').value,dur:Math.round(+$('fDur').value),note:$('fNote').value.trim()}}
@@ -878,7 +880,7 @@ function renderRoll(){
   $('rollOk').textContent=`展延 ${cnt} 次`;$('rollOk').disabled=!cnt;
   $('rollOk').classList.toggle('danger',!roll.skip&&bad>0);
 }
-$('rollCount').addEventListener('input',()=>{if(!roll)return;roll.cnt=Math.max(1,Math.min(60,Math.round(+$('rollCount').value)||1));renderRoll()});
+$('rollCount').addEventListener('input',()=>{if(!roll)return;const raw=Math.round(+$('rollCount').value)||1;roll.cnt=Math.max(1,Math.min(60,raw));if(raw>60){$('rollCount').value=60;toast('一次最多展延 60 次')}renderRoll()});
 $('rollIv').addEventListener('click',e=>{const b=e.target.closest('[data-iv]');if(b){roll.iv=+b.dataset.iv;renderRoll()}});
 $('rollSkip').onchange=e=>{roll.skip=e.target.checked;renderRoll()};
 $('rollNo').onclick=()=>$('rollDlg').classList.remove('on');
