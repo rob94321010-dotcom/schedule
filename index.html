@@ -280,13 +280,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </div>
       </div>
       <p class="hHint">各功能的文字說明：點標題展開，再點一次收起。</p>
-            <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、確認開始和結束時間，按儲存就好；要填更多（誰／哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
-      <details class="hi"><summary>填三樣</summary><div>標題、開始時間、結束時間。改開始時間時，結束時間會跟著移動，長度不變。打過的標題會自動帶入上次的長度和誰／哪裡。</div></details>
+            <details class="hi"><summary>新增</summary><div>點時間軸的空白處，會跳出一張小卡片，填標題、確認開始和結束時間，按儲存就好；要填更多（誰、哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。</div></details>
+      <details class="hi"><summary>填三樣</summary><div>標題、開始時間、結束時間。改開始時間時，結束時間會跟著移動，長度不變。打過的標題會自動帶入上次的長度、誰和哪裡。</div></details>
       <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。也可以在表單裡直接改結束時間。</div></details>
       <details class="hi"><summary>撞期會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
       <details class="hi"><summary>看一週或一個月</summary><div>上方切換「日／週／月」。月曆上點某一天就會打開那天。手機上左右滑可以換頁。</div></details>
       <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段</b>：同一時段往後再排幾次（每週、每半個月或每個月），撞期的那次會先跳過。新增時也可以在「頻率」選好，再填要再重複幾次。<br>・<b>💬 通知對方</b>：時間改過（拖曳、修改、交換）之後，下方提示列會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給對方。刪除會產生取消通知，展延會列出所有日期。之後點那一格，也能再按「💬 通知對方」補發。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
-      <details class="hi"><summary>誰／哪裡</summary><div>填這件事牽涉到的人或地方，可以填好幾個，用逗號或「、」分開。同一時間<b>有同一個人或同一個地方</b>才算撞；都沒填就當作只有一個位子。<br>・排人：標題「早班」，誰填「Ben」→ Ben 和 Alice 同時上班不算撞。<br>・排課：標題「鋼琴課」，填「王老師、琴房A」→ 老師或教室被排兩堂就警告。<br>・排事情：標題「週會」，填「Ben、Alice」→ 檢查兩人當時有沒有空。</div></details>
+      <details class="hi"><summary>誰、哪裡</summary><div>「誰」填牽涉到的人，「哪裡」填地點，都是選填，可以填好幾個，用逗號或「、」分開。同一時間<b>有同一個人或同一個地點</b>才算撞期；都沒填就當作只有一個位子。<br>・排人：標題「早班」，誰填「Ben」→ Ben 和 Alice 同時上班不算撞。<br>・排課：標題「鋼琴課」，誰填「王老師」，哪裡填「琴房A」→ 老師或教室被排兩堂就警告。<br>・團體課：標題「瑜珈課」，誰填「林老師、小美、阿芳」→ 同一堂課人再多都沒關係，只有某人同時段另有安排才警告。</div></details>
       <details class="hi"><summary>跳到某天</summary><div>點上方的日期標題（▾）可以直接選日期。一週從週日或週一開始，可在「設定與備份」改。</div></details>
       <details class="hi"><summary>交換時段</summary><div>點 Ben 那格 →「⇄ 與別人交換時段」→ 再點 Alice 那格（可以先換到別天、別週）→ 確認。兩人的日期和時間會對調。</div></details>
       <details class="hi"><summary>密碼鎖</summary><div>在「設定與備份」可以設定 4～8 位數字密碼，離開超過 3 分鐘會自動上鎖。</div></details>
@@ -296,7 +296,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <p class="hTail">紅色＝重疊。電腦快捷鍵：N 新增、T 今天、← → 換頁、D 日、W 週、M 月。</p>
       <button type="button" class="hDone" id="helpClose">收起說明 ▴</button>
     </div>
-  </details><button type="button" id="fbOpen" class="fbBtn">💬 意見回饋</button>
+  </details><button type="button" id="fbOpen" class="fbBtn">💬 意見回饋</button><button type="button" id="langBtn" class="fbBtn langBtn">English</button>
   </div>
   <div class="nav">
     <button id="today">今天</button>
@@ -372,9 +372,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <p class="hint durOut" id="durOut"></p>
       <input type="hidden" id="fDur">
-      <label for="fRes">誰／哪裡（選填，可填多個）</label>
-      <input id="fRes" placeholder="例如：Ben　或　王老師、琴房A、小明">
+      <label for="fRes">誰（選填，可填多個）</label>
+      <input id="fRes" placeholder="例如：王老師、小明、Amy">
       <div class="chips tagSug" id="tagSug"></div>
+      <label for="fPlace">哪裡（選填）</label>
+      <input id="fPlace" placeholder="例如：琴房A、瑜珈教室">
+      <div class="chips tagSug" id="placeSug"></div>
       <label for="fFreq">頻率</label>
       <select id="fFreq"><option value="0">只排這次</option><option value="7">每週</option><option value="14">每半個月（隔 2 週）</option><option value="30">每個月（同一天）</option></select>
       <div id="fRepRow" hidden>
@@ -443,7 +446,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div></div>
 <div class="modal" id="fbDlg" role="dialog" aria-modal="true" aria-labelledby="fbTitle"><div class="dlg">
   <h3 id="fbTitle">意見回饋</h3>
-  <p class="hint" style="margin-top:0">謝謝試用！複製下面的問卷，填好後用 LINE 傳給分享這個連結給你的朋友。</p>
+  <p class="hint" style="margin-top:0">謝謝試用！複製下面的問卷，填好後用 LINE 傳給開發者（就是分享這個連結給你的人）。</p>
   <textarea id="fbText" style="min-height:190px"></textarea>
   <div class="acts"><button type="button" class="primary" id="fbCopy">複製</button><button type="button" class="ghostBtn" id="fbNo">關閉</button></div>
 </div></div>
@@ -494,6 +497,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="notify">💬 通知對方</button><button id="undo">復原</button></div>
 
 <script>
+const LANGK='bookbook-v1-lang';
+const LANG=(()=>{try{const v=localStorage.getItem(LANGK);if(v==='en'||v==='zh')return v}catch(e){}return /^zh/i.test(navigator.language||'zh')?'zh':'en'})();
+const EN_=LANG==='en',L=(zh,en)=>EN_?en:zh;
+document.documentElement.lang=EN_?'en':'zh-Hant';
+if(EN_){
+  const D={"u": {"排程表 Beta": "Scheduler <span class=\"betaTag\">Beta</span>", "排人、排課、排事情都可以。點一下就排，拖一下就改，撞期會先提醒。": "Schedule people, classes or anything else. Tap to add, drag to change, and you'll be warned about clashes.", "🔒資料只存在您自己的裝置，其他人看不到。ⓘ": "<span aria-hidden=\"true\" class=\"privKey\">🔒</span>Your data stays on your own device. No one else can see it.<span aria-hidden=\"true\" class=\"privI\">ⓘ</span>", "您的資料存在哪裡？": "Where is your data stored?", "排程只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器。": "Your schedule is kept <b>only in this device's browser</b> and is never uploaded to any server.", "開發者和網站都收不到、也看不到您的資料。": "The developer and the website <b>never receive and cannot see</b> your data.", "沒有帳號、沒有追蹤、沒有廣告。": "No account, no tracking, no ads.", "手機和電腦的資料各自獨立；換裝置請用備份檔搬過去。": "Your phone and computer keep separate data. Use a backup file to move it to another device.", "密碼鎖防止別人翻看裝置；備份檔用您設定的密碼加密。": "The passcode lock keeps others from browsing your device; backup files are encrypted with a password you choose.", "想自己確認？": "Want to check for yourself?", "打開排程表後，把裝置切到飛航模式，照樣可以新增、修改。沒有網路也能用，代表資料沒有送到任何地方。": "After opening the Scheduler, switch your device to <b>airplane mode</b>. You can still add and change things. It works without internet, which shows your data isn't sent anywhere.", "清除瀏覽器資料、或很久沒打開，資料可能會不見，請定期到「設定與備份」匯出備份。": "Clearing browser data, or not opening the app for a long time, may erase your data. Export a backup regularly from \"Settings & backup\".", "📖 使用說明（與示範影片）": "📖 How to use (with demo video)", "收起說明": "Close help", "30 秒看懂怎麼用": "Learn it in 30 seconds", "點空白處新增、拖曳改時間、撞期提醒、交換時段，都在影片裡。": "Adding, dragging to change times, clash warnings and swapping are all shown in the video.", "想自己動手試試：載入示範資料": "Want to try it yourself? <button class=\"demoBtn\" data-demo=\"\" type=\"button\">Load sample data</button>", "示範資料不會存起來，按「結束示範」就消失，也不會影響你排好的內容。": "Sample data isn't saved. Tap \"End demo\" and it disappears without touching your own schedule.", "各功能的文字說明：點標題展開，再點一次收起。": "Written help for each feature: tap a title to open it, tap again to close.", "新增": "Add", "填三樣": "Just three things", "改時間": "Change a time", "直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。也可以在表單裡直接改結束時間。": "Drag the block itself; in Week view you can drag it to another day. Pull the small bar at the bottom up or down to make it longer or shorter (on a phone, just pull it). To move it to another slot, press and hold for half a second until it lifts, then drag. You can also change the end time in the form.", "撞期會警告": "Clash warnings", "重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。": "When things overlap you'll get a warning. Move it to the nearest free slot in one tap, or confirm and keep it.", "看一週或一個月": "See a week or a month", "上方切換「日／週／月」。月曆上點某一天就會打開那天。手機上左右滑可以換頁。": "Switch between Day / Week / Month at the top. Tap a day on the month view to open it. On a phone, swipe left or right to change pages.", "點一格": "Tap a block", "可以修改或刪除，另外還有：・↻ 展延該時段：同一時段往後再排幾次（每週、每半個月或每個月），撞期的那次會先跳過。新增時也可以在「頻率」選好，再填要再重複幾次。・💬 通知對方：時間改過（拖曳、修改、交換）之後，下方提示列會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給對方。刪除會產生取消通知，展延會列出所有日期。之後點那一格，也能再按「💬 通知對方」補發。・🔔 加到手機行事曆：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。": "You can edit or delete it, plus:<br/>・<b>↻ Extend this slot</b>: book the same slot again a few more times (weekly, every two weeks or monthly); any time that clashes is skipped. When adding, you can also choose \"Repeat\" and how many more times.<br/>・<b>💬 Notify them</b>: after a time changes (drag, edit or swap), the bar at the bottom shows \"💬 Notify them\". Tap it to copy a \"was → now\" message and paste it into LINE or any chat. Deleting creates a cancellation message, and extending lists every date. You can also tap the block later and press \"💬 Notify them\" again.<br/>・<b>🔔 Add to phone calendar</b>: downloads a calendar file. Open it to add the item to your phone's built-in calendar, with a reminder 30 minutes before.", "誰／哪裡": "Who / where", "跳到某天": "Jump to a date", "點上方的日期標題（▾）可以直接選日期。一週從週日或週一開始，可在「設定與備份」改。": "Tap the date title at the top (▾) to pick a date. The week can start on Sunday or Monday; change it in \"Settings & backup\".", "交換時段": "Swap slots", "點 Ben 那格 →「⇄ 與別人交換時段」→ 再點 Alice 那格（可以先換到別天、別週）→ 確認。兩人的日期和時間會對調。": "Tap Ben's block → \"⇄ Swap with another slot\" → tap Alice's block (you can go to another day or week first) → confirm. Their dates and times are swapped.", "密碼鎖": "Passcode lock", "在「設定與備份」可以設定 4～8 位數字密碼，離開超過 3 分鐘會自動上鎖。": "In \"Settings & backup\" you can set a 4–8 digit passcode. It locks automatically after 3 minutes away.", "改錯了": "Made a mistake?", "每次變更後 6 秒內都可以按「復原」。": "You can tap \"Undo\" within 6 seconds of every change.", "匯出排程": "Export schedule", "在頁面最下面「設定與備份」→「匯出排程」，選期間（本週、本月、自訂）和誰／哪裡，就能匯出成 Excel，或一次加進手機、電腦的行事曆。": "At the bottom of the page, go to \"Settings & backup\" → \"Export schedule\". Pick a period (this week, this month, custom) and who/where, then export to Excel or add everything to your phone or computer calendar at once.", "記得備份": "Remember to back up", "資料只存在這台裝置。偶爾到頁面最下面「設定與備份」按「匯出加密備份」，把檔案存到雲端硬碟或傳給自己；換手機或電腦時，在新裝置按「匯入備份」就能還原。手機和電腦的資料不會互通，要靠備份檔搬過去。": "Your data lives only on this device. Now and then, go to \"Settings & backup\" at the bottom and tap \"Export encrypted backup\", then save the file to cloud storage or send it to yourself. On a new phone or computer, tap \"Import backup\" to restore. Phone and computer data don't sync; use a backup file to move it.", "紅色＝重疊。電腦快捷鍵：N 新增、T 今天、← → 換頁、D 日、W 週、M 月。": "Red = overlap. Keyboard shortcuts: N add, T today, ← → change page, D day, W week, M month.", "收起說明 ▴": "Close help ▴", "💬 意見回饋": "💬 Feedback", "今天": "Today", "日": "Day", "週": "Week", "月": "Month", "＋ 新增": "＋ Add", "👀 示範模式：Ben 和 Alice 同時上早班不算撞；王老師同時被排兩堂課會標紅。示範資料不會存起來，可以隨意拖拉試試。": "👀 <b>Demo mode</b>: Ben and Alice on the same morning shift is fine; Ms. Wang booked for two lessons at once turns red. Sample data isn't saved, so drag things around freely.", "結束示範": "End demo", "點時間軸的空白處，或按「＋」就能新增。": "Tap an empty spot on the timeline, or tap \"＋\" to add.", "取消": "Cancel", "可以直接換": "<i style=\"outline:2px solid #6fd3a0\"></i>Can swap", "換了會撞期": "<i style=\"outline:2px dashed #ff7a63;background:repeating-linear-gradient(45deg,#ff7a6366 0 3px,transparent 3px 6px)\"></i>Would clash", "設定與備份": "Settings & backup", "時間軸從": "Timeline from", "到": "to", "兩筆之間至少間隔（分鐘）": "Minimum gap between items (minutes)", "一週從哪天開始": "Week starts on", "週日": "Sunday", "週一": "Monday", "設 0 就只檢查重疊。設 10，間隔不到 10 分鐘會用虛線提醒。": "Set 0 to check overlaps only. Set 10 and gaps under 10 minutes are flagged with a dashed outline.", "🔒 密碼鎖": "🔒 Passcode lock", "打開排程表時要先輸入密碼，防止手機借給別人時被翻看。": "Ask for a passcode when the Scheduler opens, so no one can browse it if you lend your phone.", "設定密碼鎖": "Set passcode", "關閉密碼鎖": "Turn off passcode", "📤 匯出排程": "📤 Export schedule", "把一段期間的排程存成檔案：Excel 可以自己整理、統計；行事曆檔可以一次加進手機或電腦的行事曆。": "Save a period of your schedule as a file: Excel for sorting and totals, or a calendar file to add everything to your phone or computer calendar.", "期間": "Period", "本週": "This week", "本月": "This month", "接下來 30 天": "Next 30 days", "全部": "All", "自訂…": "Custom…", "從": "From", "匯出 Excel": "Export to Excel", "匯出到行事曆": "Export to calendar", "💾 備份與換裝置": "💾 Backup & new device", "資料只在這台裝置裡。匯出時設一組密碼，會產生一個加密的備份檔，可以存到雲端硬碟或用 LINE 傳給自己。換手機或電腦時，在新的裝置按「匯入備份」並輸入密碼就能還原。沒有密碼的人打開只會看到亂碼。": "Your data is only on this device. Set a password when exporting to create an encrypted backup file; save it to cloud storage or send it to yourself on LINE. On a new phone or computer, tap \"Import backup\" and enter the password to restore. Without the password the file is unreadable.", "匯出加密備份": "Export encrypted backup", "匯入備份": "Import backup", "🧹 清除資料": "🧹 Clear data", "換裝置或不用了，可以把這台裝置上的排程、設定和密碼鎖全部清掉。清掉之後無法復原，建議先匯出備份。": "If you're changing devices or done using it, you can erase all schedules, settings and the passcode lock on this device. This can't be undone, so export a backup first.", "清除這台裝置上的全部資料": "Clear all data on this device", "排程表 Beta 0.9（2026-12-29）・隱私說明請點頁面上方的 🔒": "Scheduler Beta 0.9 (2026-12-29) · For privacy details, tap 🔒 at the top", "標題": "Title", "哪天": "Date", "開始": "Start", "結束": "End", "頻率": "Repeat", "只排這次": "Just this once", "每週": "Every week", "每半個月（隔 2 週）": "Every two weeks", "每個月（同一天）": "Every month (same date)", "再重複幾次": "Repeat how many more times", "更多：電話、備註": "More: phone, notes", "電話": "Phone", "備註": "Notes", "儲存": "Save", "刪除": "Delete", "刪除之後每週這堂": "Delete this and later repeats", "⇄ 與別人交換時段": "⇄ Swap with another slot", "↻ 展延該時段": "↻ Extend this slot", "💬 通知對方": "💬 Notify them", "🔔 加到手機行事曆（提醒自己）": "🔔 Add to phone calendar (remind me)", "更多選項": "More options", "排程表": "Scheduler", "請輸入密碼": "Enter passcode", "解鎖": "Unlock", "忘記密碼": "Forgot passcode", "密碼": "Password", "再輸入一次": "Enter again", "確定": "OK", "清除全部資料？": "Clear all data?", "這台裝置上的所有排程、設定和密碼鎖都會刪除，無法復原。如果還需要，請先匯出備份。": "All schedules, settings and the passcode lock on this device will be deleted. <b>This can't be undone.</b> Export a backup first if you still need it.", "請輸入「清除」兩個字確認": "Type \"clear\" to confirm", "清除全部資料": "Clear all data", "意見回饋": "Feedback", "謝謝試用！複製下面的問卷，填好後用 LINE 傳給開發者（就是分享這個連結給你的人）。": "Thanks for trying it! Copy the questions below, fill them in, and send them on LINE to the developer (the person who shared this link with you).", "複製": "Copy", "關閉": "Close", "這個時段會重疊": "This time overlaps", "改到最近的空檔": "Move to nearest free slot", "我知道，還是要排": "I know, book it anyway", "交換這兩個時段？": "Swap these two slots?", "確定交換": "Swap", "展延該時段": "Extend this slot", "每半個月": "Every two weeks", "每個月": "Every month", "再排幾次": "How many more times", "撞期的那週先跳過": "<input id=\"rollSkip\" style=\"width:20px;min-height:20px\" type=\"checkbox\"/> Skip weeks that clash", "排入": "Book", "確定排入": "Book it", "回去修改": "Go back and edit", "通知訊息": "Message", "長按或全選後複製，貼到 LINE 給對方。": "Press and hold or select all to copy, then paste into LINE.", "好": "OK", "復原": "Undo", "誰（選填，可填多個）": "Who (optional, several allowed)", "哪裡（選填）": "Where (optional)", "誰、哪裡": "Who and where", "點時間軸的空白處，會跳出一張小卡片，填標題、確認開始和結束時間，按儲存就好；要填更多（誰、哪裡、頻率、備註）就按「更多選項」。也可以按「＋ 新增」打開完整表單。電腦上可以在空白處往下拖出一段時間。": "Tap an empty spot on the timeline. A small card pops up: enter a title, check the start and end times, and tap Save. For more (who, where, repeat, notes) tap \"More options\". You can also tap \"＋ Add\" for the full form. On a computer you can drag down over an empty area to mark a time range.", "標題、開始時間、結束時間。改開始時間時，結束時間會跟著移動，長度不變。打過的標題會自動帶入上次的長度、誰和哪裡。": "Title, start time and end time. When you change the start time, the end time moves with it and the length stays the same. Titles you've used before fill in the last length, who and where automatically.", "「誰」填牽涉到的人，「哪裡」填地點，都是選填，可以填好幾個，用逗號或「、」分開。同一時間有同一個人或同一個地點才算撞期；都沒填就當作只有一個位子。・排人：標題「早班」，誰填「Ben」→ Ben 和 Alice 同時上班不算撞。・排課：標題「鋼琴課」，誰填「王老師」，哪裡填「琴房A」→ 老師或教室被排兩堂就警告。・團體課：標題「瑜珈課」，誰填「林老師、小美、阿芳」→ 同一堂課人再多都沒關係，只有某人同時段另有安排才警告。": "\"Who\" is the people involved and \"Where\" is the place. Both are optional and can hold several entries, separated by commas. It only counts as a clash when <b>the same person or the same place</b> is booked at the same time; if nothing is entered, everything is treated as one spot.<br>・Shifts: title \"Morning shift\", who \"Ben\" → Ben and Alice working at the same time is fine.<br>・Classes: title \"Piano lesson\", who \"Ms. Wang\", where \"Room A\" → warns if the teacher or room is booked twice.<br>・Group classes: title \"Yoga\", who \"Ms. Lin, Mia, Fay\" → any number of people in one class is fine; you're only warned if someone has something else at that time."}, "a": {"例如：早班、鋼琴課、週會、王先生剪髮": "e.g. Morning shift, Piano lesson, Weekly meeting, Haircut", "多一次": "One more", "密碼": "Password", "少一次": "One less", "往前": "Previous", "往後": "Next", "快速新增": "Quick add", "排程表 30 秒示範影片": "Scheduler 30-second demo video", "新增": "Add", "新增或編輯": "Add or edit", "標題": "Title", "標題，例如：鋼琴課、早班": "Title, e.g. Piano lesson, Morning shift", "檢視": "View", "選擇日期": "Pick a date", "關閉": "Close", "隱私說明": "Privacy details", "例如：王老師、小明、Amy": "e.g. Ms. Wang, Amy", "例如：琴房A、瑜珈教室": "e.g. Room A, Yoga studio", "例如：染髮、練習曲第 3 首": "e.g. Hair color, Étude No. 3"}},CJ=/[\u4e00-\u9fff]/,nz=t=>t.replace(/\s+/g,' ').trim();
+  document.title='Scheduler Beta';
+  const walk=el=>{for(const c of [...el.children]){
+    if(c.tagName==='SCRIPT'||c.tagName==='STYLE'||c.tagName==='TEXTAREA')continue;
+    for(const a of ['aria-label','placeholder','title','alt']){const v=c.getAttribute(a);if(v&&D.a[v])c.setAttribute(a,D.a[v])}
+    const direct=[...c.childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue).join('');
+    if(CJ.test(direct)){const h=D.u[nz(c.textContent)];if(h!=null){c.innerHTML=h;for(const d of c.querySelectorAll('*'))for(const a of ['aria-label','placeholder','title','alt']){const v=d.getAttribute(a);if(v&&D.a[v])d.setAttribute(a,D.a[v])}continue}}
+    walk(c)}};
+  walk(document.body);
+}
 {
 const $=id=>document.getElementById(id);
 const PX=1.15, PXW=0.8, LS='bookbook-v1', DURS=[30,45,60,90,120];
@@ -505,36 +523,38 @@ const tm=s=>{const[h,m]=(s||'0:0').split(':').map(Number);return h*60+m};
 const ts=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const WD=['日','一','二','三','四','五','六'];
+const WD=EN_?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六'],WK=L('週',''),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const CY=new Date().getFullYear();
 const md=s=>{const d=pd(s);return (d.getFullYear()!==CY?d.getFullYear()+'/':'')+(d.getMonth()+1)+'/'+d.getDate()};
-const mdw=s=>md(s)+'（週'+WD[pd(s).getDay()]+'）';
-const durLabel=m=>m<60?m+' 分':m%60?(m%60===30?Math.floor(m/60)+' 小時半':Math.floor(m/60)+' 小時 '+m%60+' 分'):m/60+' 小時';
+const mdw=s=>md(s)+L('（週'+WD[pd(s).getDay()]+'）',' ('+WD[pd(s).getDay()]+')');
+const durLabel=m=>EN_?(m<60?m+' min':m%60?Math.floor(m/60)+' hr '+m%60+' min':m/60+' hr'):(m<60?m+' 分':m%60?(m%60===30?Math.floor(m/60)+' 小時半':Math.floor(m/60)+' 小時 '+m%60+' 分'):m/60+' 小時');
 const narrow=()=>innerWidth<900;
 
 const T=ds(new Date()), T1=addDays(T,1);
 const DEMO=[
-  {id:'d1',name:'早班',res:'Ben',date:T,start:'08:00',dur:240,note:'櫃台'},
-  {id:'d2',name:'早班',res:'Alice',date:T,start:'08:00',dur:240,note:'倉庫'},
-  {id:'d3',name:'鋼琴課',res:'王老師、琴房A',date:T,start:'13:00',dur:60,note:'小明'},
-  {id:'d4',name:'小提琴課',res:'王老師、琴房B',date:T,start:'13:30',dur:60,note:'小華'},
-  {id:'d5',name:'週會',res:'Ben、Alice',date:T,start:'15:00',dur:60,note:''},
-  {id:'d6',name:'王先生剪髮',date:T,start:'17:00',dur:40,note:''},
-  {id:'d7',name:'晚班',res:'Ben',date:T1,start:'16:00',dur:360,note:''},
-  {id:'d8',name:'鋼琴課',res:'王老師、琴房A',date:T1,start:'13:00',dur:60,note:'小明'}
-].map(x=>({phone:'',series:'',res:'',...x}));
+  {id:'d1',name:L('早班','Morning shift'),res:'Ben',date:T,start:'08:00',dur:240,note:L('櫃台','Front desk')},
+  {id:'d2',name:L('早班','Morning shift'),res:'Alice',date:T,start:'08:00',dur:240,note:L('倉庫','Warehouse')},
+  {id:'d3',name:L('鋼琴課','Piano lesson'),res:L('王老師','Ms. Wang'),place:L('琴房A','Room A'),date:T,start:'13:00',dur:60,note:L('小明','Amy')},
+  {id:'d4',name:L('小提琴課','Violin lesson'),res:L('王老師','Ms. Wang'),place:L('琴房B','Room B'),date:T,start:'13:30',dur:60,note:L('小華','Leo')},
+  {id:'d5',name:L('週會','Weekly meeting'),res:L('Ben、Alice','Ben, Alice'),date:T,start:'15:00',dur:60,note:''},
+  {id:'d6',name:L('王先生剪髮','Mr. Lee haircut'),date:T,start:'17:00',dur:40,note:''},
+  {id:'d7',name:L('晚班','Evening shift'),res:'Ben',date:T1,start:'16:00',dur:360,note:''},
+  {id:'d8',name:L('鋼琴課','Piano lesson'),res:L('王老師','Ms. Wang'),place:L('琴房A','Room A'),date:T1,start:'13:00',dur:60,note:L('小明','Amy')}
+].map(x=>({phone:'',series:'',res:'',place:'',...x}));
 const DEMO0=JSON.stringify(DEMO);
 
 let store={items:[],settings:{open:'08:00',close:'22:00',buffer:0,v2:1}};
 let demo=false, day=T, view='day', editId=null, durSel=60, ref=null, prefilledFor='';
 
-const tagsOf=x=>[...new Set(String(x.res||'').split(/[,，、;；\/]+/).map(t=>t.trim()).filter(Boolean))];
-const normTags=r=>tagsOf({res:r}).join('、');
+const parseTags=r=>[...new Set(String(r||'').split(/[,，、;；\/]+/).map(t=>t.trim()).filter(Boolean))];
+const tagsOf=x=>[...new Set([...parseTags(x.res),...parseTags(x.place)])];
+const normTags=r=>parseTags(r).join(L('、',', '));
+const wp=x=>[x.res,x.place].filter(Boolean).join(' · ');
 function normalize(d){
   const s=d.settings||{};
   const o={open:s.open||'08:00',close:s.close||'22:00',buffer:Math.max(0,+s.buffer||0),wk:s.wk===1?1:0,v2:1};
   if(!s.v2&&o.open==='10:00'&&o.close==='20:00'){o.open='08:00';o.close='22:00'}
-  return {items:(d.items||[]).filter(x=>x&&x.date&&x.start).map(x=>({id:String(x.id||uid()),name:String(x.name||''),phone:String(x.phone||''),date:String(x.date),start:String(x.start),dur:Math.max(1,Math.round(+x.dur)||30),svc:String(x.svc||''),note:String(x.note||''),series:x.series?String(x.series):'',prev:x.prev&&x.prev.date?{date:String(x.prev.date),start:String(x.prev.start),dur:+x.prev.dur||30,sent:!!x.prev.sent}:undefined,res:normTags(x.res)})),settings:o};
+  return {items:(d.items||[]).filter(x=>x&&x.date&&x.start).map(x=>({id:String(x.id||uid()),name:String(x.name||''),phone:String(x.phone||''),date:String(x.date),start:String(x.start),dur:Math.max(1,Math.round(+x.dur)||30),svc:String(x.svc||''),note:String(x.note||''),series:x.series?String(x.series):'',prev:x.prev&&x.prev.date?{date:String(x.prev.date),start:String(x.prev.start),dur:+x.prev.dur||30,sent:!!x.prev.sent}:undefined,res:normTags(x.res),place:normTags(x.place)})),settings:o};
 }
 try{const r=localStorage.getItem(LS);if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.items))store=normalize(d)}}catch(e){}
 demo=false;
@@ -544,7 +564,7 @@ const S=()=>store.settings;
 /* ---------- saving (this phone only) ---------- */
 function persist(){
   if(demo)return;
-  try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){toast('手機儲存空間不足，請先匯出備份')}
+  try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){toast(L('手機儲存空間不足，請先匯出備份','Storage is full. Please export a backup first.'))}
   if(store.items.length){const m=meta();if(!m.first){m.first=Date.now();saveMeta(m)}}
 }
 function setStatus(t){$('status').textContent=t}
@@ -623,14 +643,14 @@ const sizeCls=h=>h<34?'xs':h<58?'s':h<110?'m':'l';
 const ACS=['#2f6fde','#2a9d8f','#7b5ea7','#c77d10','#c2417a','#3d8b37','#0f7c99','#8a6d3b'];
 function allTags(){return [...new Set(items().flatMap(tagsOf))]}
 function tagColor(t){const o=allTags();return ACS[Math.max(0,o.indexOf(t))%ACS.length]}
-function resColor(r){const t=tagsOf({res:r})[0];return t?tagColor(t):''}
+function resColor(x){const t=tagsOf(x)[0];return t?tagColor(t):''}
 function blockHTML(x,list,top,ht,left,width,cmp){
   const c=clashes(x,list),b=span(x)[1];
   const cls=c.hard.length?'bad':c.soft.length?'tight':'';
-  const ac=resColor(x.res);
-  return `<div class="blk ${cls} ${ac&&!cls?'rc':''} ${x.id===editId?'sel':''} ${cmp?'cmp':sizeCls(ht)}" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.name)} ${x.start} 到 ${ts(b)}" style="${ac?'--ac:'+ac+';':''}top:${top}px;height:${ht}px;left:${left};width:${width}">`+
-    `<b>${esc(x.name)}${x.series?'<span class="rec" title="每週固定">↻</span>':''}${c.hard.length&&!cmp?'<span class="tag">重疊</span>':''}</b>`+
-    `<span class="t">${cmp?x.start:x.start+'–'+ts(b)+(x.res?' · '+esc(x.res):'')}</span>`+
+  const ac=resColor(x);
+  return `<div class="blk ${cls} ${ac&&!cls?'rc':''} ${x.id===editId?'sel':''} ${cmp?'cmp':sizeCls(ht)}" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(x.name)} ${x.start}${L(' 到 ','–')}${ts(b)}" style="${ac?'--ac:'+ac+';':''}top:${top}px;height:${ht}px;left:${left};width:${width}">`+
+    `<b>${esc(x.name)}${x.series?'<span class="rec" title="'+L('固定時段','Repeating')+'">↻</span>':''}${c.hard.length&&!cmp?'<span class="tag">'+L('重疊','Overlap')+'</span>':''}</b>`+
+    `<span class="t">${cmp?x.start:x.start+'–'+ts(b)+(wp(x)?' · '+esc(wp(x)):'')}</span>`+
     `${!cmp&&x.note&&ht>=58?`<span class="t note">${esc(x.note)}</span>`:''}${cmp?'':'<i class="grip" aria-hidden="true"></i>'}</div>`;
 }
 
@@ -639,9 +659,9 @@ const WS=()=>S().wk===1?1:0;
 function weekStart(s){return addDays(s,-((pd(s).getDay()-WS()+7)%7))}
 function render(){
   const d=pd(day);
-  if(view==='day')$('dayLabel').textContent=(d.getMonth()+1)+' 月 '+d.getDate()+' 日（週'+WD[d.getDay()]+'）'+(day===T?' · 今天':'');
+  if(view==='day')$('dayLabel').textContent=L((d.getMonth()+1)+' 月 '+d.getDate()+' 日（週'+WD[d.getDay()]+'）',WD[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate())+(day===T?L(' · 今天',' · Today'):'');
   else if(view==='week'){const m=weekStart(day);$('dayLabel').textContent=md(m)+' – '+md(addDays(m,6))}
-  else $('dayLabel').textContent=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月';
+  else $('dayLabel').textContent=L(d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月',MON[d.getMonth()]+' '+d.getFullYear());
   $('vDay').classList.toggle('on',view==='day');$('vWeek').classList.toggle('on',view==='week');$('vMonth').classList.toggle('on',view==='month');
   $('week').hidden=view!=='day';
   $('demo').hidden=!demo;
@@ -660,7 +680,7 @@ function renderStrip(){
   $('week').innerHTML=Array.from({length:7},(_,i)=>{
     const s=addDays(mon,i),list=all.filter(x=>x.date===s);
     const bad=list.some(x=>clashes(x,list).hard.length);
-    return `<button data-d="${s}" class="${s===day?'on':''}" aria-label="${mdw(s)}"><span>週${WD[pd(s).getDay()]}</span><b>${pd(s).getDate()}</b><span>${list.length?list.length+' 筆':'—'}${bad?' <span class="dot">撞</span>':''}</span></button>`;
+    return `<button data-d="${s}" class="${s===day?'on':''}" aria-label="${mdw(s)}"><span>${WK}${WD[pd(s).getDay()]}</span><b>${pd(s).getDate()}</b><span>${list.length?list.length+L(' 筆',''):'—'}${bad?' <span class="dot">'+L('撞','!')+'</span>':''}</span></button>`;
   }).join('');
 }
 function renderDay(){
@@ -673,7 +693,7 @@ function renderDay(){
     h+=blockHTML(x,list,(a-open)*PX+1,Math.max(22,(b-a)*PX-2),`calc(64px + (100% - 64px) * ${l/n})`,`calc((100% - 64px) / ${n} - 4px)`,false);
   }
   if(day===T){const n=new Date(),nm=n.getHours()*60+n.getMinutes();if(nm>=open&&nm<=close)h+=`<div class="now" style="top:${(nm-open)*PX}px"></div>`}
-  $('board').innerHTML=`<div class="tl" data-col="${day}" data-open="${open}" style="height:${(close-open)*PX+8}px" aria-label="${mdw(day)}時間軸">${h}</div>`;
+  $('board').innerHTML=`<div class="tl" data-col="${day}" data-open="${open}" style="height:${(close-open)*PX+8}px" aria-label="${mdw(day)}${L('時間軸',' timeline')}">${h}</div>`;
 }
 function renderWeekView(){
   const mon=weekStart(day),days=Array.from({length:7},(_,i)=>addDays(mon,i)),all=items();
@@ -685,7 +705,7 @@ function renderWeekView(){
     const bl=list.map(x=>{const[a,b]=span(x),[l,n]=lanes[x.id];return blockHTML(x,list,(a-open)*PXW,Math.max(20,(b-a)*PXW-1),`calc(${l/n*100}% + 1px)`,`calc(${100/n}% - 2px)`,true)}).join('');
     return `<div class="wkcol ${s===T?'today':''}" data-col="${s}" data-open="${open}" style="background-size:100% ${60*PXW}px">${bl}</div>`;
   }).join('');
-  $('board').innerHTML=`<div class="wkrow wkhead"><span></span>${days.map(s=>`<button data-d="${s}" class="${s===T?'today':''}">週${WD[pd(s).getDay()]}<b>${pd(s).getDate()}</b></button>`).join('')}</div>`+
+  $('board').innerHTML=`<div class="wkrow wkhead"><span></span>${days.map(s=>`<button data-d="${s}" class="${s===T?'today':''}">${WK}${WD[pd(s).getDay()]}<b>${pd(s).getDate()}</b></button>`).join('')}</div>`+
     `<div class="wkrow wkbody" style="height:${H+4}px"><div class="wkgut">${gut}</div>${cols}</div>`;
 }
 function renderMonthView(){
@@ -696,45 +716,45 @@ function renderMonthView(){
     const s=addDays(start,i),dd=pd(s),list=all.filter(x=>x.date===s).sort((a,b)=>tm(a.start)-tm(b.start));
     const badIds=new Set(list.filter(x=>clashes(x,list).hard.length).map(x=>x.id));
     const show=list.length>3?2:3;
-    const evs=list.slice(0,show).map(x=>{const ac=resColor(x.res);return `<span class="ev ${badIds.has(x.id)?'bad':''}" data-tip="${x.id}" style="${ac?'--ac:'+ac:''}" ><span class="et">${x.start}</span><b>${esc(x.name)}</b>${x.series?'<span class="rec">↻</span>':''}</span>`}).join('');
-    return `<button type="button" class="mocell ${dd.getMonth()!==d.getMonth()?'other':''} ${s<T?'past':''} ${s===T?'today':''} ${s===day?'cur':''}" data-mday="${s}" aria-label="${mdw(s)}，${list.length} 筆${badIds.size?'，有重疊':''}">`+
-      `<span class="dn"><b>${dd.getDate()}</b>${badIds.size?'<span class="bd">撞</span>':''}</span>${evs}${list.length>show?`<span class="more">+${list.length-show}</span>`:''}${list.length?`<span class="cnt" aria-hidden="true">${list.slice(0,4).map(x=>`<i class="${badIds.has(x.id)?'bad':''}" style="${resColor(x.res)?'--ac:'+resColor(x.res):''}"></i>`).join('')}${list.length>4?'<em>+'+(list.length-4)+'</em>':''}</span>`:''}</button>`;
+    const evs=list.slice(0,show).map(x=>{const ac=resColor(x);return `<span class="ev ${badIds.has(x.id)?'bad':''}" data-tip="${x.id}" style="${ac?'--ac:'+ac:''}" ><span class="et">${x.start}</span><b>${esc(x.name)}</b>${x.series?'<span class="rec">↻</span>':''}</span>`}).join('');
+    return `<button type="button" class="mocell ${dd.getMonth()!==d.getMonth()?'other':''} ${s<T?'past':''} ${s===T?'today':''} ${s===day?'cur':''}" data-mday="${s}" aria-label="${mdw(s)}${L('，',', ')}${list.length}${L(' 筆',' items')}${badIds.size?L('，有重疊',', overlaps'):''}">`+
+      `<span class="dn"><b>${dd.getDate()}</b>${badIds.size?'<span class="bd">'+L('撞','!')+'</span>':''}</span>${evs}${list.length>show?`<span class="more">+${list.length-show}</span>`:''}${list.length?`<span class="cnt" aria-hidden="true">${list.slice(0,4).map(x=>`<i class="${badIds.has(x.id)?'bad':''}" style="${resColor(x)?'--ac:'+resColor(x):''}"></i>`).join('')}${list.length>4?'<em>+'+(list.length-4)+'</em>':''}</span>`:''}</button>`;
   }).join('');
-  $('board').innerHTML=`<div class="mohead">${Array.from({length:7},(_,i)=>`<span>週${WD[(i+WS())%7]}</span>`).join('')}</div><div class="mogrid">${cells}</div>`;
+  $('board').innerHTML=`<div class="mohead">${Array.from({length:7},(_,i)=>`<span>${WK}${WD[(i+WS())%7]}</span>`).join('')}</div><div class="mogrid">${cells}</div>`;
 }
 
 /* ---------- form ---------- */
 function renderChips(){
   const d=+$('fDur').value||durSel||60;
   if($('fStart').value)$('fEnd').value=ts(Math.min(tm($('fStart').value)+d,24*60-1));
-  $('durOut').classList.remove('bad');$('durOut').textContent=$('fStart').value?`共 ${durLabel(d)}`:'';
+  $('durOut').classList.remove('bad');$('durOut').textContent=$('fStart').value?`${L('共','Total')} ${durLabel(d)}`:'';
 }
-function draft(){return{id:editId||'__new',res:normTags($('fRes').value),date:$('fDate').value,start:$('fStart').value,dur:+$('fDur').value||0}}
-const why=(x,y)=>{const sh=sharedTags(x,y);return sh.length?sh.map(esc).join('、')+' 已經排了':''};
-const fmtY=(y,x)=>`${esc(y.name)}（${y.date===x.date?'':md(y.date)+' '}${y.start}–${ts(span(y)[1])}${why(x,y)?'，'+why(x,y):''}）`;
+function draft(){return{id:editId||'__new',res:normTags($('fRes').value),place:normTags($('fPlace').value),date:$('fDate').value,start:$('fStart').value,dur:+$('fDur').value||0}}
+const why=(x,y)=>{const sh=sharedTags(x,y);return sh.length?sh.map(esc).join(L('、',', '))+L(' 已經排了',' already booked'):''};
+const fmtY=(y,x)=>`${esc(y.name)}${L('（',' (')}${y.date===x.date?'':md(y.date)+' '}${y.start}–${ts(span(y)[1])}${why(x,y)?L('，','; ')+why(x,y):''}${L('）',')')}`;
 function renderCheck(){
   const x=draft(),box=$('check');
-  if(!x.date||!x.start||!x.dur){box.className='check';box.innerHTML='選好時間，這裡會告訴你有沒有撞期。';return}
+  if(!x.date||!x.start||!x.dur){box.className='check';box.innerHTML=L('選好時間，這裡會告訴你有沒有撞期。','Pick a time and this will tell you if anything clashes.');return}
   const[reps,iv]=repOf(),all=items();let hard=[],soft=[];
   for(let i=0;i<reps;i++){const c=clashes({...x,date:stepD(x.date,i,iv)},all);hard.push(...c.hard);soft.push(...c.soft)}
   const end=ts(tm(x.start)+x.dur),outside=tm(x.start)<tm(S().open)||tm(x.start)+x.dur>tm(S().close);
-  if(hard.length){box.className='check bad';box.innerHTML=`<b>跟 ${hard.length} 筆撞期：</b>${hard.map(y=>fmtY(y,x)).join('、')}`}
-  else if(soft.length){box.className='check warn';box.innerHTML=`<b>可以排，但有點緊：</b>和 ${soft.map(y=>fmtY(y,x)).join('、')} 之間不到 ${S().buffer} 分鐘。`}
-  else{box.className='check ok';box.innerHTML=`<b>這個時段沒問題</b> ${x.start}–${end}${reps>1?`，${reps} 次都空著`:''}`}
-  if(outside)box.innerHTML+=`<br><span style="color:var(--warn)">超出時間軸 ${S().open}–${S().close}</span>`;
+  if(hard.length){box.className='check bad';box.innerHTML=L(`<b>跟 ${hard.length} 筆撞期：</b>`,`<b>Clashes with ${hard.length}:</b> `)+hard.map(y=>fmtY(y,x)).join(L('、',', '))}
+  else if(soft.length){box.className='check warn';box.innerHTML=L(`<b>可以排，但有點緊：</b>和 ${soft.map(y=>fmtY(y,x)).join('、')} 之間不到 ${S().buffer} 分鐘。`,`<b>OK, but tight:</b> less than ${S().buffer} min from ${soft.map(y=>fmtY(y,x)).join(', ')}.`)}
+  else{box.className='check ok';box.innerHTML=`<b>${L('這個時段沒問題','This time is free')}</b> ${x.start}–${end}${reps>1?L(`，${reps} 次都空著`,`, all ${reps} times`):''}`}
+  if(outside)box.innerHTML+=`<br><span style="color:var(--warn)">${L('超出時間軸','Outside timeline')} ${S().open}–${S().close}</span>`;
 }
 function fillForm(x){
-  if(!x&&editId){$('fStart').value='';$('fRes').value=''}
+  if(!x&&editId){$('fStart').value='';$('fRes').value='';$('fPlace').value=''}
   editId=x?x.id:null;prefilledFor='';
-  $('fTitle').textContent=x?'編輯':'新增';
+  $('fTitle').textContent=x?L('編輯','Edit'):L('新增','Add');
   $('fName').value=x?x.name:'';$('fPhone').value=x?x.phone||'':'';
-  $('fRes').value=x?x.res||'':$('fRes').value;
+  $('fRes').value=x?x.res||'':$('fRes').value;$('fPlace').value=x?x.place||'':$('fPlace').value;
   $('fDate').value=x?x.date:day;if(x)$('fStart').value=x.start;else if(!$('fStart').value)$('fStart').value=S().open;
   durSel=x?+x.dur:60;$('fDur').value=durSel;
   $('fNote').value=x?x.note||'':'';$('fFreq').value='0';$('fCount').value=1;$('fFreq').disabled=!!x;syncRep();
   $('delete').hidden=!x;$('deleteSeries').hidden=!(x&&x.series);$('extra').hidden=!x;$('ics').hidden=!(x&&downloads);
   $('nameHint').hidden=true;
-  if(x)$('msg').textContent=x.prev&&!x.prev.sent?'💬 通知對方（時間改過了）':'💬 通知對方';
+  if(x)$('msg').textContent=x.prev&&!x.prev.sent?L('💬 通知對方（時間改過了）','💬 Notify them (time changed)'):L('💬 通知對方','💬 Notify them');
   renderChips();renderCheck();renderTagSug();
   document.querySelectorAll('.blk.sel').forEach(e=>e.classList.remove('sel'));
   if(x){const el=document.querySelector(`.blk[data-id="${x.id}"]`);if(el)el.classList.add('sel')}
@@ -754,14 +774,14 @@ function openEdit(id){const x=items().find(y=>y.id===id);if(x){fillForm(x);openP
 function quickAdd(){
   const n=new Date(),nowM=Math.ceil((n.getHours()*60+n.getMinutes())/15)*15;
   const from=day===T?Math.max(tm(S().open),nowM):tm(S().open);
-  const f=freeSlot({id:'__new',date:day,start:ts(from),dur:durSel||60,res:''},items());
+  const f=freeSlot({id:'__new',date:day,start:ts(from),dur:durSel||60,res:'',place:''},items());
   openAt(f!=null?f:from);
 }
 
 /* ---------- quick card (tap an empty slot) ---------- */
 let QK=null;
 function openQuick(min,dur,date,x,y){
-  QK={at:Date.now(),date:date||day,min,dur:dur||60,res:'',phone:'',hint:'',pre:''};
+  QK={at:Date.now(),date:date||day,min,dur:dur||60,res:'',place:'',phone:'',hint:'',pre:''};
   $('qkName').value='';renderQuick();
   const box=$('qk'),sc=$('qkScrim');box.hidden=false;sc.hidden=false;
   const sheet=innerWidth<600;box.classList.toggle('sheet',sheet);sc.classList.toggle('dim',sheet);
@@ -775,35 +795,35 @@ function quickGhost(){let g=document.getElementById('qkGhost');if(!QK){if(g)g.re
   if(!g){g=document.createElement('div');g.id='qkGhost';g.className='ghost'}
   if(g.parentNode!==col)col.appendChild(g);
   if(view!=='day'){g.style.left='1px';g.style.right='1px'}
-  g.style.top=((QK.min-open)*px)+'px';g.style.height=Math.max(18,QK.dur*px)+'px';g.textContent=view==='day'?(($('qkName').value.trim()||'（新增）')+' '+ts(QK.min)+'–'+ts(QK.min+QK.dur)):'';}
+  g.style.top=((QK.min-open)*px)+'px';g.style.height=Math.max(18,QK.dur*px)+'px';g.textContent=view==='day'?(($('qkName').value.trim()||L('（新增）','(new)'))+' '+ts(QK.min)+'–'+ts(QK.min+QK.dur)):'';}
 function renderQuick(){
   if(!QK)return;
-  const x={id:'__new',name:$('qkName').value.trim(),res:QK.res,date:QK.date,start:ts(QK.min),dur:QK.dur};
-  $('qkWhen').innerHTML=`${mdw(QK.date)}${QK.res?` <span>· ${esc(QK.res)}</span>`:''}`;
+  const x={id:'__new',name:$('qkName').value.trim(),res:QK.res,place:QK.place,date:QK.date,start:ts(QK.min),dur:QK.dur};
+  $('qkWhen').innerHTML=`${mdw(QK.date)}${wp(QK)?` <span>· ${esc(wp(QK))}</span>`:''}`;
   if(document.activeElement!==$('qkStart'))$('qkStart').value=ts(QK.min);
   if(document.activeElement!==$('qkEnd'))$('qkEnd').value=ts(Math.min(QK.min+QK.dur,24*60-1));
   quickGhost();
   const hard=clashes(x,items()).hard;
   if(QK.bad){$('qkCheck').className='qkCheck bad';$('qkCheck').textContent=QK.bad;return}
   $('qkCheck').className='qkCheck '+(hard.length?'bad':'ok');
-  const durTxt=`共 ${durLabel(QK.dur)}`;
-  $('qkCheck').textContent=hard.length?`⚠ 會跟 ${hard.map(y=>y.name+' '+y.start).join('、')} 撞期`:(QK.hint?QK.hint:'✓ '+durTxt+'，這個時段沒問題');
+  const durTxt=`${L('共','Total')} ${durLabel(QK.dur)}`;
+  $('qkCheck').textContent=hard.length?L(`⚠ 會跟 ${hard.map(y=>y.name+' '+y.start).join('、')} 撞期`,`⚠ Clashes with ${hard.map(y=>y.name+' '+y.start).join(', ')}`):(QK.hint?QK.hint:'✓ '+durTxt+L('，這個時段沒問題',', this time is free'));
 }
 $('qkStart').addEventListener('input',()=>{if(!QK||!$('qkStart').value)return;QK.min=tm($('qkStart').value);$('qkEnd').value=ts(Math.min(QK.min+QK.dur,24*60-1));QK.bad='';renderQuick()});
-$('qkEnd').addEventListener('input',()=>{if(!QK||!$('qkEnd').value)return;const d=tm($('qkEnd').value)-QK.min;if(d<=0){QK.bad='結束時間要晚於開始時間'}else{QK.dur=d;QK.bad=''}renderQuick()});
+$('qkEnd').addEventListener('input',()=>{if(!QK||!$('qkEnd').value)return;const d=tm($('qkEnd').value)-QK.min;if(d<=0){QK.bad=L('結束時間要晚於開始時間','End time must be after start time')}else{QK.dur=d;QK.bad=''}renderQuick()});
 $('qkName').addEventListener('input',()=>{
   if(!QK)return;const n=$('qkName').value.trim();
   if(n&&n!==QK.pre){const past=store.items.filter(y=>y.name===n).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start))[0];
-    if(past){QK.pre=n;QK.dur=+past.dur;QK.res=past.res||'';QK.phone=past.phone||'';QK.hint=`已帶入上次的設定：${durLabel(+past.dur)}${past.res?' · '+past.res:''}`}}
+    if(past){QK.pre=n;QK.dur=+past.dur;QK.res=past.res||'';QK.place=past.place||'';QK.phone=past.phone||'';QK.hint=`${L('已帶入上次的設定：','Filled in from last time: ')}${durLabel(+past.dur)}${wp(past)?' · '+wp(past):''}`}}
   renderQuick();
 });
 function quickToForm(){
   const q=QK;fillForm(null);
   $('fName').value=$('qkName').value.trim();$('fDate').value=q.date;$('fStart').value=ts(q.min);
-  durSel=q.dur;$('fDur').value=q.dur;$('fRes').value=q.res;if(q.phone)$('fPhone').value=q.phone;prefilledFor=$('fName').value;
+  durSel=q.dur;$('fDur').value=q.dur;$('fRes').value=q.res;$('fPlace').value=q.place||'';if(q.phone)$('fPhone').value=q.phone;prefilledFor=$('fName').value;
   renderChips();renderCheck();renderTagSug();
 }
-$('qkForm').addEventListener('submit',e=>{e.preventDefault();if(!QK)return;if(QK.bad){$('qkEnd').focus();return}if(!$('qkName').value.trim()){$('qkName').focus();$('qkCheck').className='qkCheck bad';$('qkCheck').textContent='先填標題';return}quickToForm();closeQuick();submitForm()});
+$('qkForm').addEventListener('submit',e=>{e.preventDefault();if(!QK)return;if(QK.bad){$('qkEnd').focus();return}if(!$('qkName').value.trim()){$('qkName').focus();$('qkCheck').className='qkCheck bad';$('qkCheck').textContent=L('先填標題','Enter a title first');return}quickToForm();closeQuick();submitForm()});
 $('qkMore').onclick=()=>{if(!QK)return;quickToForm();closeQuick();openPanel(false)};
 $('qkScrim').addEventListener('click',()=>{if(QK&&Date.now()-QK.at<450)return;closeQuick()});
 
@@ -811,9 +831,9 @@ $('qkScrim').addEventListener('click',()=>{if(QK&&Date.now()-QK.at<450)return;cl
 let mHandlers={};
 function askOverlap(x,hard,h){
   const end=ts(tm(x.start)+x.dur);
-  $('mBody').innerHTML=`<p style="margin:0">${esc(x.name)} ${mdw(x.date)} ${x.start}–${end} 會跟以下撞期：</p><ul>${hard.map(y=>`<li>${esc(y.name)}　${md(y.date)} ${y.start}–${ts(span(y)[1])}${y.res?' · '+esc(y.res):''}</li>`).join('')}</ul>`;
+  $('mBody').innerHTML=`<p style="margin:0">${esc(x.name)} ${mdw(x.date)} ${x.start}–${end}${L(' 會跟以下撞期：',' clashes with:')}</p><ul>${hard.map(y=>`<li>${esc(y.name)}　${md(y.date)} ${y.start}–${ts(span(y)[1])}${wp(y)?' · '+esc(wp(y)):''}</li>`).join('')}</ul>`;
   const f=freeSlot(x,items());
-  $('mFree').hidden=f==null;if(f!=null)$('mFree').textContent='改到 '+ts(f)+' 排進去';
+  $('mFree').hidden=f==null;if(f!=null)$('mFree').textContent=L('改到 '+ts(f)+' 排進去','Move to '+ts(f));
   mHandlers={ok:h.onOk,free:()=>h.onFree(f),cancel:h.onCancel||(()=>{})};
   $('modal').classList.add('on');($('mFree').hidden?$('mCancel'):$('mFree')).focus();
 }
@@ -827,25 +847,25 @@ $('modal').addEventListener('click',e=>{if(e.target.id==='modal'){closeModal();m
 const overYear=(first,last)=>last>addMonths(first,12);
 let cfYes=null;
 function askFar(first,last,count,yes){
-  $('cfTitle').textContent='排到一年以後了';
-  $('cfBody').innerHTML=`從 ${mdw(first)} 排到 <b>${mdw(last)}</b>，共 ${count} 次，已經超過一年。時間拉太長，中間容易有變動，確定要一次排這麼遠嗎？`;
+  $('cfTitle').textContent=L('排到一年以後了','More than a year ahead');
+  $('cfBody').innerHTML=L(`從 ${mdw(first)} 排到 <b>${mdw(last)}</b>，共 ${count} 次，已經超過一年。時間拉太長，中間容易有變動，確定要一次排這麼遠嗎？`,`From ${mdw(first)} to <b>${mdw(last)}</b>, ${count} times — more than a year ahead. Plans often change over that long. Book this far ahead anyway?`);
   cfYes=yes;$('cfDlg').classList.add('on');$('cfNo').focus();
 }
 const stepD=(d,k,iv)=>iv===30?addMonths(d,k):addDays(d,k*iv);
-const freqName=iv=>iv===30?'每個月':iv===14?'每半個月':'每週';
+const freqName=iv=>iv===30?L('每個月','monthly'):iv===14?L('每半個月','every two weeks'):L('每週','weekly');
 function syncRep(){
   const raw=Math.round(+$('fCount').value)||1,iv=+$('fFreq').value,rep=Math.max(1,Math.min(60,raw)),n=rep+1;
   if(raw>60)$('fCount').value=60;
   $('fRepRow').hidden=!iv;$('fRep').value=iv?`${n}:${iv}`:'1:7';
-  if(iv&&$('fDate').value){const last=stepD($('fDate').value,rep,iv),far=overYear($('fDate').value,last);$('fRepEnd').textContent=`共 ${n} 次，最後一次：${mdw(last)}${raw>60?'（最多再重複 60 次）':''}${far?'　⚠ 超過一年':''}`;$('fRepEnd').classList.toggle('far',far)}
+  if(iv&&$('fDate').value){const last=stepD($('fDate').value,rep,iv),far=overYear($('fDate').value,last);$('fRepEnd').textContent=L(`共 ${n} 次，最後一次：`,`${n} times in all, last on `)+mdw(last)+(raw>60?L('（最多再重複 60 次）',' (max 60 repeats)'):'')+(far?L('　⚠ 超過一年','  ⚠ over a year'):'');$('fRepEnd').classList.toggle('far',far)}
 }
 function repOf(){if(editId)return[1,7];const[n,i]=($('fRep').value||'1:7').split(':').map(Number);return[n||1,i||7]}
-function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').value),phone:$('fPhone').value.trim(),date:$('fDate').value,start:$('fStart').value,dur:Math.round(+$('fDur').value),note:$('fNote').value.trim()}}
+function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').value),place:normTags($('fPlace').value),phone:$('fPhone').value.trim(),date:$('fDate').value,start:$('fStart').value,dur:Math.round(+$('fDur').value),note:$('fNote').value.trim()}}
 function submitForm(){
   const base=readForm();
-  if(!base.name){$('fName').focus();toast('先填「標題」');return}
+  if(!base.name){$('fName').focus();toast(L('先填「標題」','Enter a title first'));return}
   if(!base.date||!base.start)return;
-  if(!(base.dur>0)||(tm($('fEnd').value)<=tm(base.start))){$('fEnd').focus();toast('結束時間要晚於開始時間');return}
+  if(!(base.dur>0)||(tm($('fEnd').value)<=tm(base.start))){$('fEnd').focus();toast(L('結束時間要晚於開始時間','End time must be after start time'));return}
   const[reps,iv]=repOf(),x={...base,id:editId||'__new'};let hard=[];
   if(reps>1&&!submitForm.farOk){const last=stepD(base.date,reps-1,iv);if(overYear(base.date,last)){askFar(base.date,last,reps,()=>{submitForm.farOk=true;submitForm();submitForm.farOk=false});return}}
   for(let i=0;i<reps;i++)hard.push(...clashes({...x,date:stepD(x.date,i,iv)},items()).hard);
@@ -856,19 +876,19 @@ function saveBase(base,reps,iv=7){
   const id=editId;
   if(id&&items().some(y=>y.id===id)){
     let changed=false;
-    mutate(arr=>{const i=arr.findIndex(y=>y.id===id);if(i>=0){const old={...arr[i]};arr[i]={...arr[i],...base};changed=old.date!==base.date||old.start!==base.start||+old.dur!==+base.dur;if(changed)markChange(arr[i],old)}},'已更新 '+base.name,()=>{const t=items().find(y=>y.id===id);markSent(id);return noticeText(t)});
+    mutate(arr=>{const i=arr.findIndex(y=>y.id===id);if(i>=0){const old={...arr[i]};arr[i]={...arr[i],...base};changed=old.date!==base.date||old.start!==base.start||+old.dur!==+base.dur;if(changed)markChange(arr[i],old)}},L('已更新 ','Updated ')+base.name,()=>{const t=items().find(y=>y.id===id);markSent(id);return noticeText(t)});
     if(!changed)$('notify').style.display='none';
   }else{
     leaveDemo();const series=reps>1?uid():'';
-    mutate(arr=>{for(let i=0;i<reps;i++)arr.push({...base,svc:'',id:uid(),series,date:stepD(base.date,i,iv)})},`已排入 ${base.name} ${md(base.date)} ${base.start}${reps>1?`，${freqName(iv)}共 ${reps} 次`:''}`);
+    mutate(arr=>{for(let i=0;i<reps;i++)arr.push({...base,svc:'',id:uid(),series,date:stepD(base.date,i,iv)})},L(`已排入 ${base.name} ${md(base.date)} ${base.start}${reps>1?`，${freqName(iv)}共 ${reps} 次`:''}`,`Added ${base.name} ${md(base.date)} ${base.start}${reps>1?`, ${freqName(iv)}, ${reps} times`:''}`));
   }
   day=base.date;closePanel();fillForm(null);render();
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();submitForm()});
 $('reset').onclick=()=>{fillForm(null);closePanel()};
 $('closeSheet').onclick=closePanel;$('scrim').onclick=closePanel;
-$('delete').onclick=()=>{const id=editId,x=items().find(y=>y.id===id);if(!x)return;const cx={...x};mutate(arr=>{const i=arr.findIndex(y=>y.id===id);if(i>=0)arr.splice(i,1)},'已刪除 '+x.name,()=>cancelText([cx]));fillForm(null);closePanel()};
-$('deleteSeries').onclick=()=>{const x=items().find(y=>y.id===editId);if(!x)return;const gone=items().filter(y=>y.series===x.series&&y.date>=x.date).sort((a,b)=>a.date.localeCompare(b.date)).map(y=>({...y}));mutate(arr=>{for(let i=arr.length-1;i>=0;i--)if(arr[i].series===x.series&&arr[i].date>=x.date)arr.splice(i,1)},'已刪除 '+x.name+' 之後的每週這堂',()=>cancelText(gone));fillForm(null);closePanel()};
+$('delete').onclick=()=>{const id=editId,x=items().find(y=>y.id===id);if(!x)return;const cx={...x};mutate(arr=>{const i=arr.findIndex(y=>y.id===id);if(i>=0)arr.splice(i,1)},L('已刪除 ','Deleted ')+x.name,()=>cancelText([cx]));fillForm(null);closePanel()};
+$('deleteSeries').onclick=()=>{const x=items().find(y=>y.id===editId);if(!x)return;const gone=items().filter(y=>y.series===x.series&&y.date>=x.date).sort((a,b)=>a.date.localeCompare(b.date)).map(y=>({...y}));mutate(arr=>{for(let i=arr.length-1;i>=0;i--)if(arr[i].series===x.series&&arr[i].date>=x.date)arr.splice(i,1)},L('已刪除 '+x.name+' 之後的重複時段','Deleted '+x.name+' and later repeats'),()=>cancelText(gone));fillForm(null);closePanel()};
 $('rebook').onclick=openRoll;
 /* ---------- roll out weekly ---------- */
 let roll=null;
@@ -877,8 +897,8 @@ function openRoll(){
   const sib=x.series?items().filter(y=>y.series===x.series&&y.date>=x.date).sort((a,b)=>a.date.localeCompare(b.date)):[x];
   const last=sib[sib.length-1]||x;
   roll={id:x.id,from:last.date,cnt:1,iv:7,skip:true};$('rollCount').value=1;
-  $('rollWho').textContent=`${x.name} · 週${WD[pd(x.date).getDay()]} ${x.start}–${ts(span(x)[1])}${x.res?' · '+x.res:''}`;
-  $('rollFrom').textContent=last.date!==x.date?`目前已經排到 ${mdw(last.date)}，會從那之後開始展延。`:'';
+  $('rollWho').textContent=`${x.name} · ${WK}${WD[pd(x.date).getDay()]} ${x.start}–${ts(span(x)[1])}${wp(x)?' · '+wp(x):''}`;
+  $('rollFrom').textContent=last.date!==x.date?L(`目前已經排到 ${mdw(last.date)}，會從那之後開始展延。`,`Already booked through ${mdw(last.date)}; extending from there.`):'';
   $('rollSkip').checked=true;renderRoll();$('rollDlg').classList.add('on');
 }
 function rollPlan(){
@@ -889,14 +909,14 @@ function rollPlan(){
 function renderRoll(){
   document.querySelectorAll('#rollIv button').forEach(b=>b.classList.toggle('on',+b.dataset.iv===roll.iv));
   const plan=rollPlan(),bad=plan.filter(p=>p.hard.length).length;
-  $('rollList').innerHTML=plan.map(p=>`<li class="${p.hard.length?'rb':''}">${mdw(p.n.date)} ${p.n.start}${p.hard.length?` <span>⚠ 跟 ${p.hard.map(y=>esc(y.name)).join('、')} 撞期${roll.skip?'，這週跳過':''}</span>`:' <span class="rk">✓</span>'}</li>`).join('');
+  $('rollList').innerHTML=plan.map(p=>`<li class="${p.hard.length?'rb':''}">${mdw(p.n.date)} ${p.n.start}${p.hard.length?` <span>${L(`⚠ 跟 ${p.hard.map(y=>esc(y.name)).join('、')} 撞期`,`⚠ clashes with ${p.hard.map(y=>esc(y.name)).join(', ')}`)}${roll.skip?L('，這週跳過',', skipped'):''}</span>`:' <span class="rk">✓</span>'}</li>`).join('');
   const cnt=roll.skip?plan.length-bad:plan.length;
   const lastP=plan.length?plan[plan.length-1].n.date:null,farR=lastP&&overYear(T,lastP);
-  $('rollFar').hidden=!farR;if(farR)$('rollFar').textContent=`⚠ 最後一次是 ${mdw(lastP)}，已經超過一年後`;
-  $('rollOk').textContent=`展延 ${cnt} 次`;$('rollOk').disabled=!cnt;
+  $('rollFar').hidden=!farR;if(farR)$('rollFar').textContent=L(`⚠ 最後一次是 ${mdw(lastP)}，已經超過一年後`,`⚠ The last one is ${mdw(lastP)}, more than a year ahead`);
+  $('rollOk').textContent=L(`展延 ${cnt} 次`,`Extend ${cnt} time${cnt>1?'s':''}`);$('rollOk').disabled=!cnt;
   $('rollOk').classList.toggle('danger',!roll.skip&&bad>0);
 }
-$('rollCount').addEventListener('input',()=>{if(!roll)return;const raw=Math.round(+$('rollCount').value)||1;roll.cnt=Math.max(1,Math.min(60,raw));if(raw>60){$('rollCount').value=60;toast('一次最多展延 60 次')}renderRoll()});
+$('rollCount').addEventListener('input',()=>{if(!roll)return;const raw=Math.round(+$('rollCount').value)||1;roll.cnt=Math.max(1,Math.min(60,raw));if(raw>60){$('rollCount').value=60;toast(L('一次最多展延 60 次','You can extend up to 60 times at once'))}renderRoll()});
 $('rollIv').addEventListener('click',e=>{const b=e.target.closest('[data-iv]');if(b){roll.iv=+b.dataset.iv;renderRoll()}});
 $('rollSkip').onchange=e=>{roll.skip=e.target.checked;renderRoll()};
 $('cfOk').onclick=()=>{$('cfDlg').classList.remove('on');const f=cfYes;cfYes=null;f&&f()};
@@ -907,23 +927,23 @@ $('rollOk').onclick=()=>{
   {const ap=rollPlan(),lp=ap.length?ap[ap.length-1].n.date:null;if(lp&&overYear(T,lp)&&!roll.farOk){const c=(roll.skip?ap.filter(p=>!p.hard.length):ap).length;askFar(ap[0].n.date,lp,c,()=>{roll.farOk=true;$('rollOk').onclick()});return}}
   const all=rollPlan(),plan=all.filter(p=>!roll.skip||!p.hard.length),series=x.series||uid(),skipped=all.length-plan.length;
   $('rollDlg').classList.remove('on');
-  mutate(arr=>{const src=arr.find(y=>y.id===x.id);if(src&&!src.series)src.series=series;for(const p of plan)arr.push({...p.n,id:uid(),series})},`已展延 ${x.name} ${plan.length} 次${skipped?`，跳過 ${skipped} 週`:''}，排到 ${md(plan.length?plan[plan.length-1].n.date:x.date)}`,()=>seriesText(x,plan.map(p=>p.n)));
+  mutate(arr=>{const src=arr.find(y=>y.id===x.id);if(src&&!src.series)src.series=series;for(const p of plan)arr.push({...p.n,id:uid(),series})},L(`已展延 ${x.name} ${plan.length} 次${skipped?`，跳過 ${skipped} 週`:''}，排到 ${md(plan.length?plan[plan.length-1].n.date:x.date)}`,`Extended ${x.name} ${plan.length} times${skipped?`, skipped ${skipped}`:''}, through ${md(plan.length?plan[plan.length-1].n.date:x.date)}`),()=>seriesText(x,plan.map(p=>p.n)));
   fillForm(null);closePanel();
 };
 
 const slotLine=x=>`${mdw(x.date)} ${x.start}–${ts(tm(x.start)+(+x.dur))}`;
-const whoLine=x=>x.res?`\n相關：${x.res}`:'';
+const whoLine=x=>(x.res?`\n${L('誰：','Who: ')}${x.res}`:'')+(x.place?`\n${L('地點：','Where: ')}${x.place}`:'');
 function noticeText(x){
   if(x.prev&&!(x.prev.date===x.date&&x.prev.start===x.start&&+x.prev.dur===+x.dur))
-    return `【時段異動通知】\n${x.name}\n原本：${slotLine(x.prev)}\n改為：${slotLine(x)}${whoLine(x)}\n如新時段不方便，請告訴我，謝謝！`;
-  return `【時段通知】\n${x.name}\n時間：${slotLine(x)}${whoLine(x)}\n如時間不方便，請告訴我，謝謝！`;
+    return L(`【時段異動通知】\n${x.name}\n原本：${slotLine(x.prev)}\n改為：${slotLine(x)}${whoLine(x)}\n如新時段不方便，請告訴我，謝謝！`,`[Time change]\n${x.name}\nWas: ${slotLine(x.prev)}\nNow: ${slotLine(x)}${whoLine(x)}\nIf the new time doesn't work for you, please let me know. Thanks!`);
+  return L(`【時段通知】\n${x.name}\n時間：${slotLine(x)}${whoLine(x)}\n如時間不方便，請告訴我，謝謝！`,`[Schedule]\n${x.name}\nTime: ${slotLine(x)}${whoLine(x)}\nIf this time doesn't work for you, please let me know. Thanks!`);
 }
-function swapText(a,b){return `【時段異動通知】\n${a.name} 和 ${b.name} 交換時段：\n・${a.name}：${slotLine(b)} → ${slotLine(a)}\n・${b.name}：${slotLine(a)} → ${slotLine(b)}\n如新時段不方便，請告訴我，謝謝！`}
-function cancelText(list){const x=list[0];return `【取消通知】\n${x.name}\n${list.map(y=>slotLine(y)).join('\n')}\n${list.length>1?'以上時段':'這個時段'}已取消，如需改期請告訴我，謝謝！`}
-function seriesText(x,plan){return `【固定時段通知】\n${x.name}\n${(()=>{const g=plan.length>1?(pd(plan[1].date)-pd(plan[0].date))/864e5:7;return g===7?'每週'+WD[pd(x.date).getDay()]:g===14?'每半個月（週'+WD[pd(x.date).getDay()]+'）':'每月 '+pd(x.date).getDate()+' 日'})()} ${x.start}–${ts(span(x)[1])}${whoLine(x)}\n日期：${plan.map(p=>md(p.date)).join('、')}\n如有不方便的日期，請告訴我，謝謝！`}
+function swapText(a,b){return L(`【時段異動通知】\n${a.name} 和 ${b.name} 交換時段：\n・${a.name}：${slotLine(b)} → ${slotLine(a)}\n・${b.name}：${slotLine(a)} → ${slotLine(b)}\n如新時段不方便，請告訴我，謝謝！`,`[Time change]\n${a.name} and ${b.name} swapped times:\n• ${a.name}: ${slotLine(b)} → ${slotLine(a)}\n• ${b.name}: ${slotLine(a)} → ${slotLine(b)}\nIf the new time doesn't work for you, please let me know. Thanks!`)}
+function cancelText(list){const x=list[0];return L(`【取消通知】\n${x.name}\n${list.map(y=>slotLine(y)).join('\n')}\n${list.length>1?'以上時段':'這個時段'}已取消，如需改期請告訴我，謝謝！`,`[Cancelled]\n${x.name}\n${list.map(y=>slotLine(y)).join('\n')}\n${list.length>1?'These times are':'This time is'} cancelled. If you'd like to reschedule, please let me know. Thanks!`)}
+function seriesText(x,plan){const w=WD[pd(x.date).getDay()],dn=pd(x.date).getDate(),g=plan.length>1?(pd(plan[1].date)-pd(plan[0].date))/864e5:7,when=g===7?L('每週'+w,'Every '+w):g===14?L('每半個月（週'+w+'）','Every two weeks ('+w+')'):L('每月 '+dn+' 日','Monthly on day '+dn),tm2=`${x.start}–${ts(span(x)[1])}`;return L(`【固定時段通知】\n${x.name}\n${when} ${tm2}${whoLine(x)}\n日期：${plan.map(p=>md(p.date)).join('、')}\n如有不方便的日期，請告訴我，謝謝！`,`[Regular time]\n${x.name}\n${when} ${tm2}${whoLine(x)}\nDates: ${plan.map(p=>md(p.date)).join(', ')}\nIf any date doesn't work for you, please let me know. Thanks!`)}
 function markSent(id){const t=store.items.find(y=>y.id===id);if(t&&t.prev){t.prev.sent=true;persist()}}
 async function copyText(t,okMsg){
-  try{await navigator.clipboard.writeText(t);toast(okMsg||'已複製，貼到 LINE 就能傳')}
+  try{await navigator.clipboard.writeText(t);toast(okMsg||L('已複製，貼到 LINE 就能傳','Copied. Paste it into LINE or any chat.'))}
   catch(e){$('msgText').value=t;$('msgDlg').classList.add('on');$('msgText').select()}
 }
 $('msg').onclick=()=>{const x=items().find(y=>y.id===editId);if(!x)return;copyText(noticeText(x));markSent(x.id);fillForm(x)};
@@ -933,9 +953,9 @@ $('ics').onclick=async()=>{
   const st=pd(x.date);st.setMinutes(tm(x.start));const en=new Date(st.getTime()+x.dur*60000);
   const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
   const e=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//paichengbiao//TW','BEGIN:VEVENT','UID:'+x.id+'@paichengbiao','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+e(x.name+(x.res?' · '+x.res:'')),'DESCRIPTION:'+e(x.note||''),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+e(x.name),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  try{await downloads.save({filename:x.name+'-'+x.date+'.ics',data:ics,type:'text/calendar'});toast('打開這個檔案就能加進手機行事曆，30 分鐘前會提醒你')}
-  catch(err){toast('沒有下載')}
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//paichengbiao//TW','BEGIN:VEVENT','UID:'+x.id+'@paichengbiao','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+e(x.name+(x.res?' · '+x.res:'')),'LOCATION:'+e(x.place||''),'DESCRIPTION:'+e(x.note||''),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+e(x.name),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  try{await downloads.save({filename:x.name+'-'+x.date+'.ics',data:ics,type:'text/calendar'});toast(L('打開這個檔案就能加進手機行事曆，30 分鐘前會提醒你','Open this file to add it to your calendar. You\'ll be reminded 30 minutes before.'))}
+  catch(err){toast(L('沒有下載','Not downloaded'))}
 };
 
 /* name memory */
@@ -944,31 +964,32 @@ $('fName').addEventListener('input',()=>{
   if(editId||!n||n===prefilledFor)return;
   const past=store.items.filter(y=>y.name===n).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start))[0];
   if(!past){$('nameHint').hidden=true;return}
-  prefilledFor=n;durSel=+past.dur;$('fDur').value=durSel;if(past.res){$('fRes').value=past.res;renderTagSug()}if(past.phone&&!$('fPhone').value)$('fPhone').value=past.phone;
-  $('nameHint').textContent=`已帶入上次的設定：${durLabel(+past.dur)}${past.res?' · '+past.res:''}`;$('nameHint').hidden=false;
+  prefilledFor=n;durSel=+past.dur;$('fDur').value=durSel;if(past.res||past.place){$('fRes').value=past.res||'';$('fPlace').value=past.place||'';renderTagSug()}if(past.phone&&!$('fPhone').value)$('fPhone').value=past.phone;
+  $('nameHint').textContent=`${L('已帶入上次的設定：','Filled in from last time: ')}${durLabel(+past.dur)}${wp(past)?' · '+wp(past):''}`;$('nameHint').hidden=false;
   renderChips();renderCheck();
 });
-['fDate','fStart','fDur','fRep','fRes'].forEach(id=>$(id).addEventListener('input',renderCheck));
+['fDate','fStart','fDur','fRep','fRes','fPlace'].forEach(id=>$(id).addEventListener('input',renderCheck));
 ['fFreq','fCount','fDate'].forEach(id=>$(id).addEventListener('input',()=>{syncRep();renderCheck()}));
 document.addEventListener('click',e=>{
   const st=e.target.closest('.cntBtn');
   if(st){const inp=$(st.dataset.for);inp.value=Math.max(+inp.min||1,Math.min(+inp.max||60,(+inp.value||0)+(+st.dataset.step)));inp.dispatchEvent(new Event('input',{bubbles:true}));return}
 });
-function renderTagSug(){
-  const cur=tagsOf({res:$('fRes').value}),cnt={};
-  items().forEach(x=>tagsOf(x).forEach(t=>cnt[t]=(cnt[t]||0)+1));
-  const list=[...new Set([...cur,...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])])].slice(0,14);
-  $('tagSug').innerHTML=list.length?list.map(t=>`<button type="button" data-tag="${esc(t)}" class="${cur.includes(t)?'on':''}" style="--ac:${tagColor(t)}">${cur.includes(t)?'✓ ':'＋ '}${esc(t)}</button>`).join(''):'';
+function sugFor(inp,box,key,max){
+  const cur=parseTags($(inp).value),cnt={};
+  items().forEach(x=>parseTags(x[key]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const list=[...new Set([...cur,...Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])])].slice(0,max);
+  $(box).innerHTML=list.length?list.map(t=>`<button type="button" data-tag="${esc(t)}" class="${cur.includes(t)?'on':''}" style="--ac:${tagColor(t)}">${cur.includes(t)?'✓ ':'＋ '}${esc(t)}</button>`).join(''):'';
 }
-$('fRes').addEventListener('input',renderTagSug);
-$('tagSug').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const t=b.dataset.tag,cur=tagsOf({res:$('fRes').value});
-  $('fRes').value=(cur.includes(t)?cur.filter(x=>x!==t):[...cur,t]).join('、');renderTagSug();renderCheck()});
+function renderTagSug(){sugFor('fRes','tagSug','res',14);sugFor('fPlace','placeSug','place',8)}
+$('fRes').addEventListener('input',renderTagSug);$('fPlace').addEventListener('input',renderTagSug);
+[['tagSug','fRes'],['placeSug','fPlace']].forEach(([box,inp])=>$(box).addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const t=b.dataset.tag,cur=parseTags($(inp).value);
+  $(inp).value=(cur.includes(t)?cur.filter(x=>x!==t):[...cur,t]).join(L('、',', '));renderTagSug();renderCheck()}));
 $('fStart').addEventListener('input',renderChips);
 $('fEnd').addEventListener('input',()=>{
   if(!$('fStart').value||!$('fEnd').value)return;
   const d=tm($('fEnd').value)-tm($('fStart').value);
-  if(d<=0){$('durOut').textContent='結束時間要晚於開始時間';$('durOut').classList.add('bad');return}
-  durSel=d;$('fDur').value=d;$('durOut').classList.remove('bad');$('durOut').textContent=`共 ${durLabel(d)}`;renderCheck();
+  if(d<=0){$('durOut').textContent=L('結束時間要晚於開始時間','End time must be after start time');$('durOut').classList.add('bad');return}
+  durSel=d;$('fDur').value=d;$('durOut').classList.remove('bad');$('durOut').textContent=`${L('共','Total')} ${durLabel(d)}`;renderCheck();
 });
 
 /* ---------- pointer: tap, drag to move/resize, drag to create ---------- */
@@ -1044,7 +1065,7 @@ function commitDrag(g){
   const nd8=g.ndate||it.date;
   if(g.ns===g.s0&&g.nd===g.d0&&nd8===it.date){render();return}
   const cand={...it,date:nd8,start:ts(g.ns),dur:g.nd};
-  const apply=s=>mutate(arr=>{const t=arr.find(y=>y.id===g.id);if(t){const old={...t};t.date=nd8;t.start=ts(s);t.dur=g.nd;markChange(t,old)}},`${it.name} 改到 ${nd8!==it.date?mdw(nd8)+' ':''}${ts(s)}–${ts(s+g.nd)}`,()=>{const t=items().find(y=>y.id===g.id);markSent(g.id);return noticeText(t)});
+  const apply=s=>mutate(arr=>{const t=arr.find(y=>y.id===g.id);if(t){const old={...t};t.date=nd8;t.start=ts(s);t.dur=g.nd;markChange(t,old)}},`${it.name}${L(' 改到 ',' moved to ')}${nd8!==it.date?mdw(nd8)+' ':''}${ts(s)}–${ts(s+g.nd)}`,()=>{const t=items().find(y=>y.id===g.id);markSent(g.id);return noticeText(t)});
   const hard=clashes(cand,items()).hard;
   if(hard.length)askOverlap(cand,hard,{onOk:()=>apply(g.ns),onFree:f=>apply(f),onCancel:render});else apply(g.ns);
 }
@@ -1083,7 +1104,7 @@ const slotTxt=x=>`${mdw(x.date)} ${x.start}–${ts(span(x)[1])}`;
 function startSwap(){
   const x=items().find(y=>y.id===editId);if(!x)return;
   swapSrc=x.id;closePanel();fillForm(null);
-  $('swapTxt').textContent=`要跟誰交換？點另一格（可以換天、換週）。目前選的是：${x.name} ${slotTxt(x)}`;
+  $('swapTxt').textContent=L(`要跟誰交換？點另一格（可以換天、換週）。目前選的是：${x.name} ${slotTxt(x)}`,`Swap with which slot? Tap another block (you can change day or week). Selected: ${x.name} ${slotTxt(x)}`);
   $('swapBar').hidden=false;render();
 }
 function endSwap(){swapSrc=null;$('swapBar').hidden=true;render()}
@@ -1091,7 +1112,7 @@ function swapIssues(aId,bId){
   const a=items().find(y=>y.id===aId),b=items().find(y=>y.id===bId);if(!a||!b)return [];
   const na={...a,date:b.date,start:b.start,dur:b.dur},nb={...b,date:a.date,start:a.start,dur:a.dur};
   const rest=items().filter(y=>y.id!==a.id&&y.id!==b.id);
-  return [...clashes(na,[...rest,nb]).hard.map(y=>`${a.name} 會跟 ${y.name} ${y.start}–${ts(span(y)[1])} 撞期`),...clashes(nb,[...rest,na]).hard.map(y=>`${b.name} 會跟 ${y.name} ${y.start}–${ts(span(y)[1])} 撞期`)];
+  return [...clashes(na,[...rest,nb]).hard.map(y=>`${a.name}${L(' 會跟 ',' would clash with ')}${y.name} ${y.start}–${ts(span(y)[1])}${L(' 撞期','')}`),...clashes(nb,[...rest,na]).hard.map(y=>`${b.name}${L(' 會跟 ',' would clash with ')}${y.name} ${y.start}–${ts(span(y)[1])}${L(' 撞期','')}`)];
 }
 function markSwap(){
   if(!swapSrc)return;
@@ -1100,7 +1121,7 @@ function markSwap(){
     if(id===swapSrc){el.classList.add('swapSrc');return}
     el.classList.add(swapIssues(swapSrc,id).length?'swBad':'swOk');
   });
-  document.querySelectorAll('#board .mocell').forEach(c=>{const evs=[...c.querySelectorAll('.ev')];if(!evs.length&&c.querySelector('.more'))c.querySelector('.more').title='點這天看全部'});
+  document.querySelectorAll('#board .mocell').forEach(c=>{const evs=[...c.querySelectorAll('.ev')];if(!evs.length&&c.querySelector('.more'))c.querySelector('.more').title=L('點這天看全部','Tap to see all')});
 }
 let swapPair=null;
 function askSwap(aId,bId){
@@ -1109,8 +1130,8 @@ function askSwap(aId,bId){
   const rest=items().filter(y=>y.id!==a.id&&y.id!==b.id);
   const ca=clashes(na,[...rest,nb]).hard,cb=clashes(nb,[...rest,na]).hard;
   $('swBody').innerHTML=`<div class="swl"><b>${esc(a.name)}</b><br>${slotTxt(a)} → <b>${slotTxt(na)}</b></div><div class="swl"><b>${esc(b.name)}</b><br>${slotTxt(b)} → <b>${slotTxt(nb)}</b></div>`+
-    ((ca.length||cb.length)?`<p style="color:var(--bad);font-weight:700;margin:8px 0 0">注意：交換後 ${[...ca.map(y=>esc(a.name)+' 會跟 '+esc(y.name)+' 撞期'),...cb.map(y=>esc(b.name)+' 會跟 '+esc(y.name)+' 撞期')].join('、')}</p>`:'<p class="hint">交換後沒有其他重疊。標題、誰／哪裡和備註都留在原本那筆，只交換日期和時間。</p>');
-  $('swOk').textContent=(ca.length||cb.length)?'還是要交換':'確定交換';$('swOk').classList.toggle('danger',!!(ca.length||cb.length));
+    ((ca.length||cb.length)?`<p style="color:var(--bad);font-weight:700;margin:8px 0 0">${L('注意：交換後 ','Note: after swapping, ')}${[...ca.map(y=>esc(a.name)+L(' 會跟 ',' would clash with ')+esc(y.name)+L(' 撞期','')),...cb.map(y=>esc(b.name)+L(' 會跟 ',' would clash with ')+esc(y.name)+L(' 撞期',''))].join(L('、',', '))}</p>`:'<p class="hint">'+L('交換後沒有其他重疊。標題、誰、哪裡和備註都留在原本那筆，只交換日期和時間。','No other overlaps after swapping. Titles, who, where and notes stay put; only dates and times are swapped.')+'</p>');
+  $('swOk').textContent=(ca.length||cb.length)?L('還是要交換','Swap anyway'):L('確定交換','Swap');$('swOk').classList.toggle('danger',!!(ca.length||cb.length));
   swapPair=[a.id,b.id];$('swapDlg').classList.add('on');$('swOk').focus();
 }
 $('swap').onclick=startSwap;$('swapCancel').onclick=endSwap;
@@ -1120,7 +1141,7 @@ $('swOk').onclick=()=>{
   const[aId,bId]=swapPair;swapPair=null;
   const a=items().find(y=>y.id===aId),b=items().find(y=>y.id===bId);if(!a||!b)return;
   swapSrc=null;$('swapBar').hidden=true;
-  mutate(arr=>{const A=arr.find(y=>y.id===aId),B=arr.find(y=>y.id===bId);const oa={...A},ob={...B};A.date=ob.date;A.start=ob.start;A.dur=ob.dur;B.date=oa.date;B.start=oa.start;B.dur=oa.dur;markChange(A,oa);markChange(B,ob)},`已交換 ${a.name} 和 ${b.name} 的時段`,()=>{const A=items().find(y=>y.id===aId),B=items().find(y=>y.id===bId);markSent(aId);markSent(bId);return swapText(A,B)});
+  mutate(arr=>{const A=arr.find(y=>y.id===aId),B=arr.find(y=>y.id===bId);const oa={...A},ob={...B};A.date=ob.date;A.start=ob.start;A.dur=ob.dur;B.date=oa.date;B.start=oa.start;B.dur=oa.dur;markChange(A,oa);markChange(B,ob)},L(`已交換 ${a.name} 和 ${b.name} 的時段`,`Swapped ${a.name} and ${b.name}`),()=>{const A=items().find(y=>y.id===aId),B=items().find(y=>y.id===bId);markSent(aId);markSent(bId);return swapText(A,B)});
 };
 
 /* ---------- hover tooltip ---------- */
@@ -1128,10 +1149,10 @@ const tip=$('tip');let tipFor=null;
 function tipHTML(x){
   const list=items().filter(y=>y.date===x.date),c=clashes(x,list),b=span(x)[1];
   return `<b>${esc(x.name)}${x.series?' ↻':''}</b><br>${mdw(x.date)} ${x.start}–${ts(b)}<span class="tm">（${durLabel(+x.dur)}）</span>`+
-    (x.res?`<br><span class="tm">誰／哪裡：</span>${esc(x.res)}`:'')+(x.phone?`<br><span class="tm">電話：</span>${esc(x.phone)}`:'')+
-    (x.note?`<br><span class="tm">備註：</span>${esc(x.note)}`:'')+
-    (c.hard.length?`<br><span class="tb">與 ${c.hard.map(y=>esc(y.name)+' '+y.start+'–'+ts(span(y)[1])).join('、')} 重疊</span>`:'')+
-    (swapSrc&&x.id!==swapSrc?(()=>{const iss=swapIssues(swapSrc,x.id);return `<br><span class="${iss.length?'tb':'tm'}" style="${iss.length?'':'color:var(--ok);font-weight:700'}">${iss.length?'交換後：'+iss.map(esc).join('、'):'✓ 可以跟這格交換'}</span>`})():'');
+    (x.res?`<br><span class="tm">${L('誰：','Who: ')}</span>${esc(x.res)}`:'')+(x.place?`<br><span class="tm">${L('哪裡：','Where: ')}</span>${esc(x.place)}`:'')+(x.phone?`<br><span class="tm">${L('電話：','Phone: ')}</span>${esc(x.phone)}`:'')+
+    (x.note?`<br><span class="tm">${L('備註：','Notes: ')}</span>${esc(x.note)}`:'')+
+    (c.hard.length?`<br><span class="tb">${L('與 ','Overlaps ')}${c.hard.map(y=>esc(y.name)+' '+y.start+'–'+ts(span(y)[1])).join(L('、',', '))}${L(' 重疊','')}</span>`:'')+
+    (swapSrc&&x.id!==swapSrc?(()=>{const iss=swapIssues(swapSrc,x.id);return `<br><span class="${iss.length?'tb':'tm'}" style="${iss.length?'':'color:var(--ok);font-weight:700'}">${iss.length?L('交換後：','After swap: ')+iss.map(esc).join(L('、',', ')):L('✓ 可以跟這格交換','✓ Can swap with this')}</span>`})():'');
 }
 function showTip(el){
   const id=el.dataset.id||el.dataset.tip,x=items().find(y=>y.id===id);if(!x){hideTip();return}
@@ -1153,7 +1174,7 @@ addEventListener('scroll',hideTip,{passive:true});
 let tt,undoFn=null;
 let notifyFn=null;
 function toast(m,undo,notify){$('toastMsg').textContent=m;undoFn=undo||null;notifyFn=notify||null;$('undo').style.display=undo?'':'none';$('notify').style.display=notify?'':'none';$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>{$('toast').style.display='none';undoFn=null;notifyFn=null},notify?10000:6000)}
-$('notify').onclick=()=>{const f=notifyFn;$('toast').style.display='none';if(f)copyText(f(),'異動通知已複製，貼到 LINE 就能傳')};
+$('notify').onclick=()=>{const f=notifyFn;$('toast').style.display='none';if(f)copyText(f(),L('異動通知已複製，貼到 LINE 就能傳','Message copied. Paste it into LINE or any chat.'))};
 $('undo').onclick=()=>{if(undoFn){const f=undoFn;undoFn=null;f()}$('toast').style.display='none'};
 
 /* ---------- settings + backup ---------- */
@@ -1179,7 +1200,7 @@ async function sha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncod
 /* ---------- password dialog ---------- */
 let pwResolve=null;
 function askPw({title,desc,confirm,label,numeric,min=4}){
-  $('pwTitle').textContent=title;$('pwDesc').textContent=desc||'';$('pw1L').textContent=label||'密碼';
+  $('pwTitle').textContent=title;$('pwDesc').textContent=desc||'';$('pw1L').textContent=label||L('密碼','Password');
   $('pw1').value='';$('pw2').value='';$('pwErr').textContent='';$('pw2W').hidden=!confirm;
   $('pw1').inputMode=numeric?'numeric':'text';$('pw2').inputMode=numeric?'numeric':'text';
   $('pwDlg').dataset.min=min;$('pwDlg').dataset.confirm=confirm?'1':'';$('pwDlg').dataset.numeric=numeric?'1':'';
@@ -1188,78 +1209,80 @@ function askPw({title,desc,confirm,label,numeric,min=4}){
 }
 $('pwForm').addEventListener('submit',e=>{
   e.preventDefault();const d=$('pwDlg').dataset,p=$('pw1').value;
-  if(p.length<+d.min){$('pwErr').textContent=`至少 ${d.min} 個字`;return}
-  if(d.numeric&&!/^\d+$/.test(p)){$('pwErr').textContent='請只輸入數字';return}
-  if(d.confirm&&p!==$('pw2').value){$('pwErr').textContent='兩次輸入的不一樣';return}
+  if(p.length<+d.min){$('pwErr').textContent=L(`至少 ${d.min} 個字`,`At least ${d.min} characters`);return}
+  if(d.numeric&&!/^\d+$/.test(p)){$('pwErr').textContent=L('請只輸入數字','Numbers only, please');return}
+  if(d.confirm&&p!==$('pw2').value){$('pwErr').textContent=L('兩次輸入的不一樣','The two entries don\'t match');return}
   $('pwDlg').classList.remove('on');const r=pwResolve;pwResolve=null;r&&r(p);
 });
 $('pwNo').onclick=()=>{$('pwDlg').classList.remove('on');const r=pwResolve;pwResolve=null;r&&r(null)};
 
 /* ---------- encrypted backup ---------- */
 function fmtDate(ts){const d=new Date(ts);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
-function showLastBk(){const m=meta();$('lastBk').textContent=m.lastBk?`上次匯出備份：${fmtDate(m.lastBk)}`:'還沒有匯出過備份。'}
+function showLastBk(){const m=meta();$('lastBk').textContent=m.lastBk?`${L('上次匯出備份：','Last backup: ')}${fmtDate(m.lastBk)}`:L('還沒有匯出過備份。','No backup exported yet.')}
 $('exp').onclick=async()=>{
-  if(!hasCrypto()){toast('這個瀏覽器不支援加密，請用 Safari 或 Chrome 打開');return}
-  if(!store.items.length){toast('還沒有任何排程可以備份');return}
-  const pw=await askPw({title:'匯出加密備份',desc:'設一組備份密碼（至少 6 個字）。之後在新裝置還原時要用到，請記好，忘記就打不開。',confirm:true,min:6});
+  if(!hasCrypto()){toast(L('這個瀏覽器不支援加密，請用 Safari 或 Chrome 打開','This browser can\'t encrypt. Please open it in Safari or Chrome.'));return}
+  if(!store.items.length){toast(L('還沒有任何排程可以備份','Nothing to back up yet'));return}
+  const pw=await askPw({title:L('匯出加密備份','Export encrypted backup'),desc:L('設一組備份密碼（至少 6 個字）。之後在新裝置還原時要用到，請記好，忘記就打不開。','Set a backup password (at least 6 characters). You\'ll need it to restore on a new device. If you forget it, the file can\'t be opened.'),confirm:true,min:6});
   if(!pw)return;
   try{
     const enc=await encryptText(JSON.stringify(store),pw);
-    const d=new Date(),name=`排程表備份-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.schedbak`;
+    const d=new Date(),name=`${L('排程表備份','scheduler-backup')}-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.schedbak`;
     await downloads.save({filename:name,data:enc,type:'application/octet-stream'});
     const m=meta();m.lastBk=Date.now();delete m.snooze;saveMeta(m);showLastBk();renderBanners();
-    toast('備份檔已產生，請存到雲端硬碟或傳給自己');
-  }catch(e){if(!(e&&e.name==='AbortError'))toast('沒有完成匯出')}
+    toast(L('備份檔已產生，請存到雲端硬碟或傳給自己','Backup created. Save it to cloud storage or send it to yourself.'));
+  }catch(e){if(!(e&&e.name==='AbortError'))toast(L('沒有完成匯出','Export not finished'))}
 };
 $('impBtn').onclick=()=>{$('impFile').value='';$('impFile').click()};
 $('impFile').onchange=async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
-  let obj;try{obj=JSON.parse(await f.text())}catch(err){toast('看不懂這個檔案，請確認是排程表的備份檔');return}
+  let obj;try{obj=JSON.parse(await f.text())}catch(err){toast(L('看不懂這個檔案，請確認是排程表的備份檔','Can\'t read this file. Make sure it\'s a Scheduler backup.'));return}
   let data;
   if(obj&&obj.app==='paichengbiao'&&obj.data){
-    if(!hasCrypto()){toast('這個瀏覽器不支援解密，請用 Safari 或 Chrome 打開');return}
-    const pw=await askPw({title:'輸入備份密碼',desc:'請輸入匯出這份備份時設定的密碼。',min:1});if(!pw)return;
-    try{data=JSON.parse(await decryptText(obj,pw))}catch(err){toast('密碼不對，或檔案已損壞');return}
+    if(!hasCrypto()){toast(L('這個瀏覽器不支援解密，請用 Safari 或 Chrome 打開','This browser can\'t decrypt. Please open it in Safari or Chrome.'));return}
+    const pw=await askPw({title:L('輸入備份密碼','Enter backup password'),desc:L('請輸入匯出這份備份時設定的密碼。','Enter the password you set when exporting this backup.'),min:1});if(!pw)return;
+    try{data=JSON.parse(await decryptText(obj,pw))}catch(err){toast(L('密碼不對，或檔案已損壞','Wrong password, or the file is damaged'));return}
   }else data=obj;
   restore(data);
 };
 function restore(raw){
-  let d;try{d=normalize(raw)}catch(e){toast('備份內容看不懂');return}
-  if(!d.items.length){toast('這份備份是空的，未還原');return}
+  let d;try{d=normalize(raw)}catch(e){toast(L('備份內容看不懂','Can\'t read the backup contents'));return}
+  if(!d.items.length){toast(L('這份備份是空的，未還原','This backup is empty; nothing restored'));return}
   const before=JSON.stringify(store),wasDemo=demo;
   store=d;demo=false;persist();loadSettingsUI();fillForm(null);render();renderBanners();
-  toast('已還原 '+d.items.length+' 筆',()=>{store=JSON.parse(before);demo=wasDemo;if(!demo)persist();loadSettingsUI();render()});
+  toast(L('已還原 '+d.items.length+' 筆','Restored '+d.items.length+' items'),()=>{store=JSON.parse(before);demo=wasDemo;if(!demo)persist();loadSettingsUI();render()});
 }
 
 /* ---------- wipe ---------- */
 $('wipe').onclick=()=>{$('wipeTxt').value='';$('wipeOk').disabled=true;$('wipeDlg').classList.add('on');$('wipeTxt').focus()};
-$('wipeTxt').oninput=e=>{$('wipeOk').disabled=e.target.value.trim()!=='清除'};
+$('langBtn').textContent=EN_?'中文':'English';$('langBtn').setAttribute('aria-label',EN_?'切換成中文':'Switch to English');
+$('langBtn').onclick=()=>{try{localStorage.setItem(LANGK,EN_?'zh':'en')}catch(e){}location.reload()};
+$('wipeTxt').oninput=e=>{$('wipeOk').disabled=!['清除','clear'].includes(e.target.value.trim().toLowerCase())};
 $('wipeNo').onclick=()=>$('wipeDlg').classList.remove('on');
 $('wipeOk').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
 
 /* ---------- lock ---------- */
 const LOCK=LS+'-lock';
 function lockInfo(){try{return JSON.parse(localStorage.getItem(LOCK)||'null')}catch(e){return null}}
-function showLockState(){const on=!!lockInfo();$('lockState').textContent=on?'密碼鎖：已開啟':'密碼鎖：未開啟';$('lockSet').textContent=on?'更換密碼':'設定密碼鎖';$('lockOff').hidden=!on}
+function showLockState(){const on=!!lockInfo();$('lockState').textContent=on?L('密碼鎖：已開啟','Passcode lock: on'):L('密碼鎖：未開啟','Passcode lock: off');$('lockSet').textContent=on?L('更換密碼','Change passcode'):L('設定密碼鎖','Set passcode');$('lockOff').hidden=!on}
 function lockNow(){if(!lockInfo())return;document.documentElement.classList.add('locked');$('lockPin').value='';$('lockErr').textContent='';closePanel();setTimeout(()=>$('lockPin').focus(),50)}
 let tries=0,waitUntil=0;
 $('lockForm').addEventListener('submit',async e=>{
   e.preventDefault();const li=lockInfo();if(!li){document.documentElement.classList.remove('locked');return}
-  if(Date.now()<waitUntil){$('lockErr').textContent=`錯太多次，請 ${Math.ceil((waitUntil-Date.now())/1000)} 秒後再試`;return}
+  if(Date.now()<waitUntil){$('lockErr').textContent=L(`錯太多次，請 ${Math.ceil((waitUntil-Date.now())/1000)} 秒後再試`,`Too many tries. Try again in ${Math.ceil((waitUntil-Date.now())/1000)} seconds.`);return}
   const ok=hasCrypto()&&(await sha(li.salt+$('lockPin').value))===li.hash;
   if(ok){tries=0;document.documentElement.classList.remove('locked');$('lockPin').value='';render()}
-  else{tries++;$('lockPin').value='';if(tries>=5){waitUntil=Date.now()+30000;tries=0}$('lockErr').textContent=Date.now()<waitUntil?'錯太多次，請 30 秒後再試':'密碼不對'}
+  else{tries++;$('lockPin').value='';if(tries>=5){waitUntil=Date.now()+30000;tries=0}$('lockErr').textContent=Date.now()<waitUntil?L('錯太多次，請 30 秒後再試','Too many tries. Try again in 30 seconds.'):L('密碼不對','Wrong passcode')}
 });
-$('lockForgot').onclick=()=>{$('lockErr').innerHTML='密碼無法找回。只能清除全部資料重新開始，再用備份檔還原。<br><button type="button" id="lockWipe" class="ghostBtn" style="margin-top:8px">清除全部資料</button>';$('lockWipe').onclick=()=>{document.documentElement.classList.remove('locked');$('wipe').click()}};
+$('lockForgot').onclick=()=>{$('lockErr').innerHTML=L('密碼無法找回。只能清除全部資料重新開始，再用備份檔還原。','The passcode can\'t be recovered. You can only clear all data and start over, then restore from a backup file.')+'<br><button type="button" id="lockWipe" class="ghostBtn" style="margin-top:8px">'+L('清除全部資料','Clear all data')+'</button>';$('lockWipe').onclick=()=>{document.documentElement.classList.remove('locked');$('wipe').click()}};
 $('lockSet').onclick=async()=>{
-  if(!hasCrypto()){toast('這個瀏覽器不支援密碼鎖');return}
-  const pin=await askPw({title:lockInfo()?'更換密碼':'設定密碼鎖',desc:'請設定 4～8 位數字。之後每次打開排程表都要輸入。忘記密碼就只能清除資料重來，請記好。',confirm:true,numeric:true,min:4,label:'密碼（數字）'});
-  if(!pin)return;if(pin.length>8){toast('最多 8 位數');return}
+  if(!hasCrypto()){toast(L('這個瀏覽器不支援密碼鎖','This browser doesn\'t support the passcode lock'));return}
+  const pin=await askPw({title:lockInfo()?L('更換密碼','Change passcode'):L('設定密碼鎖','Set passcode'),desc:L('請設定 4～8 位數字。之後每次打開排程表都要輸入。忘記密碼就只能清除資料重來，請記好。','Choose 4–8 digits. You\'ll enter it every time you open the Scheduler. If you forget it, the only option is to clear your data, so remember it.'),confirm:true,numeric:true,min:4,label:L('密碼（數字）','Passcode (digits)')});
+  if(!pin)return;if(pin.length>8){toast(L('最多 8 位數','8 digits at most'));return}
   const salt=b64(crypto.getRandomValues(new Uint8Array(16)));
   try{localStorage.setItem(LOCK,JSON.stringify({salt,hash:await sha(salt+pin)}))}catch(e){}
-  showLockState();toast('密碼鎖已開啟，離開超過 3 分鐘會自動上鎖');
+  showLockState();toast(L('密碼鎖已開啟，離開超過 3 分鐘會自動上鎖','Passcode lock on. It locks after 3 minutes away.'));
 };
-$('lockOff').onclick=()=>{try{localStorage.removeItem(LOCK)}catch(e){}showLockState();toast('密碼鎖已關閉')};
+$('lockOff').onclick=()=>{try{localStorage.removeItem(LOCK)}catch(e){}showLockState();toast(L('密碼鎖已關閉','Passcode lock off'))};
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>180000)lockNow()});
 
@@ -1269,13 +1292,13 @@ function renderBanners(){
   const out=[],m=meta(),now=Date.now(),day=864e5;
   if(!demo&&store.items.length){
     const since=m.lastBk||m.first||now,days=Math.floor((now-since)/day);
-    if(days>=30&&!(m.snooze&&now<m.snooze))out.push(`<div class="banner"><span>💾 已經 ${days} 天沒有備份了。資料只在這台裝置，萬一遺失或壞掉就會不見。</span><button type="button" data-b="bk" class="primary">現在備份</button><button type="button" data-b="snooze">7 天後再提醒</button></div>`);
+    if(days>=30&&!(m.snooze&&now<m.snooze))out.push(`<div class="banner"><span>${L(`💾 已經 ${days} 天沒有備份了。資料只在這台裝置，萬一遺失或壞掉就會不見。`,`💾 No backup for ${days} days. Your data is only on this device; if it's lost or broken, it's gone.`)}</span><button type="button" data-b="bk" class="primary">${L('現在備份','Back up now')}</button><button type="button" data-b="snooze">${L('7 天後再提醒','Remind me in 7 days')}</button></div>`);
   }
-  if(updateReady)out.push('<div class="banner info"><span>✨ 有新版本了</span><button type="button" data-b="upd" class="primary">更新</button></div>');
+  if(updateReady)out.push('<div class="banner info"><span>'+L('✨ 有新版本了','✨ A new version is ready')+'</span><button type="button" data-b="upd" class="primary">'+L('更新','Update')+'</button></div>');
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   if(!standalone&&!m.noTip&&document.querySelector('link[rel=manifest]')){
-    if(installEvt)out.push('<div class="banner info"><span>📲 把排程表安裝到手機，像 App 一樣從主畫面打開，沒網路也能用。</span><button type="button" data-b="install" class="primary">安裝</button><button type="button" data-b="notip">不用了</button></div>');
-    else if(/iphone|ipad|ipod/i.test(navigator.userAgent))out.push('<div class="banner info"><span>📲 加到主畫面：在 Safari 按下方「分享」→「加入主畫面」。從主畫面打開，資料比較不會被系統清掉。</span><button type="button" data-b="notip">知道了</button></div>');
+    if(installEvt)out.push('<div class="banner info"><span>'+L('📲 把排程表安裝到手機，像 App 一樣從主畫面打開，沒網路也能用。','📲 Install the Scheduler on your phone. Open it from the home screen like an app, even offline.')+'</span><button type="button" data-b="install" class="primary">'+L('安裝','Install')+'</button><button type="button" data-b="notip">'+L('不用了','No thanks')+'</button></div>');
+    else if(/iphone|ipad|ipod/i.test(navigator.userAgent))out.push('<div class="banner info"><span>'+L('📲 加到主畫面：在 Safari 按下方「分享」→「加入主畫面」。從主畫面打開，資料比較不會被系統清掉。','📲 Add to Home Screen: in Safari tap Share → "Add to Home Screen". Opening it from there makes it less likely the system clears your data.')+'</span><button type="button" data-b="notip">'+L('知道了','Got it')+'</button></div>');
   }
   $('banners').innerHTML=out.join('');
 }
@@ -1299,16 +1322,22 @@ if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')&&l
 }
 
 /* ---------- feedback ---------- */
-const FB=`【排程表 Beta 意見回饋】
+const FB=L(`【排程表 Beta 意見回饋】
 我用它來排：（例如：上課、班表、剪髮、家裡的事）
 用的手機：（iPhone／Android）
 最好用的地方：
 最不順手或看不懂的地方：
 希望增加的功能：
-會不會繼續用？為什麼：`;
+會不會繼續用？為什麼：`,`[Scheduler Beta feedback]
+I use it for: (e.g. classes, shifts, haircuts, family stuff)
+My phone: (iPhone / Android)
+What works best:
+What's awkward or confusing:
+Features I'd like:
+Will you keep using it? Why:`);
 $('fbOpen').onclick=()=>{$('fbText').value=FB;$('fbDlg').classList.add('on')};
 $('fbNo').onclick=()=>$('fbDlg').classList.remove('on');
-$('fbCopy').onclick=async()=>{const t=$('fbText').value;try{await navigator.clipboard.writeText(t);toast('已複製，貼到 LINE 傳給朋友')}catch(e){$('fbText').select();toast('請長按全選後複製')}};
+$('fbCopy').onclick=async()=>{const t=$('fbText').value;try{await navigator.clipboard.writeText(t);toast(L('已複製，貼到 LINE 傳給開發者','Copied. Paste it into LINE and send it to the developer.'))}catch(e){$('fbText').select();toast(L('請長按全選後複製','Press and hold, select all, then copy'))}};
 
 
 /* ---------- privacy popover: hover with a mouse, tap on a phone ---------- */
@@ -1330,11 +1359,11 @@ $('help').addEventListener('toggle',()=>{if(!$('help').open){try{$('demoVid').pa
 
 /* ---------- export (Excel / calendar file) ---------- */
 function exPick(){
-  const r=$('exRange').value;let from='0000-01-01',to='9999-12-31',label='全部';
-  if(r==='week'){from=weekStart(day);to=addDays(from,6);label=from+'至'+to}
-  else if(r==='month'){const d=pd(day);from=ds(new Date(d.getFullYear(),d.getMonth(),1));to=ds(new Date(d.getFullYear(),d.getMonth()+1,0));label=(d.getMonth()+1)+'月'}
-  else if(r==='next30'){from=T;to=addDays(T,29);label=from+'起30天'}
-  else if(r==='custom'){from=$('exFrom').value||T;to=$('exTo').value||from;if(to<from)[from,to]=[to,from];label=from+'至'+to}
+  const r=$('exRange').value;let from='0000-01-01',to='9999-12-31',label=L('全部','all');
+  if(r==='week'){from=weekStart(day);to=addDays(from,6);label=from+L('至','_to_')+to}
+  else if(r==='month'){const d=pd(day);from=ds(new Date(d.getFullYear(),d.getMonth(),1));to=ds(new Date(d.getFullYear(),d.getMonth()+1,0));label=L((d.getMonth()+1)+'月',MON[d.getMonth()])}
+  else if(r==='next30'){from=T;to=addDays(T,29);label=from+L('起30天','_next30')}
+  else if(r==='custom'){from=$('exFrom').value||T;to=$('exTo').value||from;if(to<from)[from,to]=[to,from];label=from+L('至','_to_')+to}
   const who=$('exWho').value;
   const list=store.items.filter(x=>x.date>=from&&x.date<=to&&(!who||tagsOf(x).includes(who))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
   return {list,label:label+(who?'-'+who:'')};
@@ -1342,8 +1371,8 @@ function exPick(){
 function exRefresh(){
   $('exCustom').hidden=$('exRange').value!=='custom';
   const cur=$('exWho').value,tags=[...new Set(store.items.flatMap(tagsOf))].sort();
-  $('exWho').innerHTML='<option value="">全部</option>'+tags.map(t=>`<option value="${esc(t)}"${t===cur?' selected':''}>${esc(t)}</option>`).join('');
-  const n=exPick().list.length;$('exCount').textContent=n?`這段期間共 ${n} 筆`:'這段期間沒有排程';
+  $('exWho').innerHTML='<option value="">'+L('全部','All')+'</option>'+tags.map(t=>`<option value="${esc(t)}"${t===cur?' selected':''}>${esc(t)}</option>`).join('');
+  const n=exPick().list.length;$('exCount').textContent=n?L(`這段期間共 ${n} 筆`,`${n} item${n>1?'s':''} in this period`):L('這段期間沒有排程','Nothing scheduled in this period');
   $('exCsv').disabled=$('exIcs').disabled=!n;
 }
 ['exRange','exWho','exFrom','exTo'].forEach(id=>$(id).addEventListener('input',exRefresh));
@@ -1351,20 +1380,20 @@ document.querySelector('details.set').addEventListener('toggle',e=>{if(e.target.
 const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 $('exCsv').onclick=async()=>{
   const {list,label}=exPick();if(!list.length)return;
-  const rows=[['日期','星期','開始','結束','時長（分鐘）','標題','誰／哪裡','電話','備註']].concat(list.map(x=>[x.date,'週'+WD[pd(x.date).getDay()],x.start,ts(tm(x.start)+(+x.dur)),x.dur,x.name,x.res,x.phone,x.note]));
+  const rows=[EN_?['Date','Day','Start','End','Length (min)','Title','Who','Where','Phone','Notes']:['日期','星期','開始','結束','時長（分鐘）','標題','誰','哪裡','電話','備註']].concat(list.map(x=>[x.date,WK+WD[pd(x.date).getDay()],x.start,ts(tm(x.start)+(+x.dur)),x.dur,x.name,x.res,x.place||'',x.phone,x.note]));
   const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-  try{await downloads.save({filename:`排程表-${label}.csv`,data:csv,type:'text/csv'});toast(`已匯出 ${list.length} 筆，用 Excel 或 Google 試算表打開`)}
-  catch(e){if(!(e&&e.name==='AbortError'))toast('沒有匯出')}
+  try{await downloads.save({filename:`${L('排程表','schedule')}-${label}.csv`,data:csv,type:'text/csv'});toast(L(`已匯出 ${list.length} 筆，用 Excel 或 Google 試算表打開`,`Exported ${list.length} items. Open with Excel or Google Sheets.`))}
+  catch(e){if(!(e&&e.name==='AbortError'))toast(L('沒有匯出','Not exported'))}
 };
 $('exIcs').onclick=async()=>{
   const {list,label}=exPick();if(!list.length)return;
   const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
   const e=v=>String(v||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
   const ev=list.map(x=>{const st=pd(x.date);st.setMinutes(tm(x.start));const en=new Date(st.getTime()+x.dur*60000);
-    return ['BEGIN:VEVENT','UID:'+x.id+'@paichengbiao','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+e(x.name+(x.res?' · '+x.res:'')),'DESCRIPTION:'+e(x.note),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+e(x.name),'END:VALARM','END:VEVENT'].join('\r\n')});
+    return ['BEGIN:VEVENT','UID:'+x.id+'@paichengbiao','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+e(x.name+(x.res?' · '+x.res:'')),'LOCATION:'+e(x.place||''),'DESCRIPTION:'+e(x.note),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+e(x.name),'END:VALARM','END:VEVENT'].join('\r\n')});
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//paichengbiao//TW','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
-  try{await downloads.save({filename:`排程表-${label}.ics`,data:ics,type:'text/calendar'});toast(`已匯出 ${list.length} 筆，打開檔案就能加進行事曆`)}
-  catch(err){if(!(err&&err.name==='AbortError'))toast('沒有匯出')}
+  try{await downloads.save({filename:`${L('排程表','schedule')}-${label}.ics`,data:ics,type:'text/calendar'});toast(L(`已匯出 ${list.length} 筆，打開檔案就能加進行事曆`,`Exported ${list.length} items. Open the file to add them to your calendar.`))}
+  catch(err){if(!(err&&err.name==='AbortError'))toast(L('沒有匯出','Not exported'))}
 };
 showLockState();showLastBk();renderBanners();
 if(lockInfo())lockNow();
