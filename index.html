@@ -285,7 +285,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <details class="hi"><summary>改時間</summary><div>直接拖動那一格；在「週」檢視可以直接拖到別天；用手指按住底部的小橫條上下拉，就能拉長或縮短（手機上直接拉）。要搬到別的時段，先按住那格半秒等它浮起來再拖。也可以在表單裡直接改結束時間。</div></details>
       <details class="hi"><summary>撞期會警告</summary><div>重疊時會跳出提醒，可以一鍵改到最近的空檔，或確認後照排。</div></details>
       <details class="hi"><summary>看一週或一個月</summary><div>上方切換「日／週／月」。月曆上點某一天就會打開那天。手機上左右滑可以換頁。</div></details>
-      <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一個月～六個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一個月到六個月，撞期的那週會先跳過。新增時也可以在「頻率」選每週或隔週，再填共幾次。<br>・<b>💬 通知對方</b>：時間改過（拖曳、修改、交換）之後，下方提示列會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給對方。刪除會產生取消通知，展延會列出所有日期。之後點那一格，也能再按「💬 通知對方」補發。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
+      <details class="hi"><summary>點一格</summary><div>可以修改或刪除，另外還有：<br>・<b>↻ 展延該時段（一～兩個月）</b>：同一時段往後延，固定的課、班、會議或客人，一次延一到兩個月，撞期的那週會先跳過。新增時也可以在「頻率」選每週、每半個月或每個月，再填共幾次。<br>・<b>💬 通知對方</b>：時間改過（拖曳、修改、交換）之後，下方提示列會出現「💬 通知對方」，按一下就複製好「原本 → 改為」的通知，貼到 LINE 傳給對方。刪除會產生取消通知，展延會列出所有日期。之後點那一格，也能再按「💬 通知對方」補發。<br>・<b>🔔 加到手機行事曆</b>：下載一個行事曆檔，打開就加進手機內建的行事曆，開始前 30 分鐘手機會跳通知提醒你。</div></details>
       <details class="hi"><summary>誰／哪裡</summary><div>填這件事牽涉到的人或地方，可以填好幾個，用逗號或「、」分開。同一時間<b>有同一個人或同一個地方</b>才算撞；都沒填就當作只有一個位子。<br>・排人：標題「早班」，誰填「Ben」→ Ben 和 Alice 同時上班不算撞。<br>・排課：標題「鋼琴課」，填「王老師、琴房A」→ 老師或教室被排兩堂就警告。<br>・排事情：標題「週會」，填「Ben、Alice」→ 檢查兩人當時有沒有空。</div></details>
       <details class="hi"><summary>跳到某天</summary><div>點上方的日期標題（▾）可以直接選日期。一週從週日或週一開始，可在「設定與備份」改。</div></details>
       <details class="hi"><summary>交換時段</summary><div>點 Ben 那格 →「⇄ 與別人交換時段」→ 再點 Alice 那格（可以先換到別天、別週）→ 確認。兩人的日期和時間會對調。</div></details>
@@ -376,11 +376,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <input id="fRes" placeholder="例如：Ben　或　王老師、琴房A、小明">
       <div class="chips tagSug" id="tagSug"></div>
       <label for="fFreq">頻率</label>
-      <select id="fFreq"><option value="0">只排這次</option><option value="7">每週</option><option value="14">隔週</option></select>
+      <select id="fFreq"><option value="0">只排這次</option><option value="7">每週</option><option value="14">每半個月（隔 2 週）</option><option value="30">每個月（同一天）</option></select>
       <div id="fRepRow" hidden>
         <label for="fCount">共幾次（含第一次）</label>
         <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="fCount" aria-label="少一次">−</button><input type="number" id="fCount" min="2" max="60" value="4" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="fCount" aria-label="多一次">＋</button><span class="hint cntEnd" id="fRepEnd"></span></div>
-        <div class="chips quickN" data-for="fCount"><span class="qnL">快速選：</span><button type="button" data-w="4">1 個月</button><button type="button" data-w="8">2 個月</button><button type="button" data-w="13">3 個月</button><button type="button" data-w="26">6 個月</button></div>
+        <div class="chips quickN" data-for="fCount"><span class="qnL">快速選：</span><button type="button" data-w="4">1 個月</button><button type="button" data-w="8">2 個月</button></div>
       </div>
       <input type="hidden" id="fRep" value="1:7">
       <div class="check" id="check"></div>
@@ -399,7 +399,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </div>
       <div class="extra" id="extra" hidden>
         <button type="button" id="swap">⇄ 與別人交換時段</button>
-        <button type="button" id="rebook">↻ 展延該時段（一個月～六個月）</button>
+        <button type="button" id="rebook">↻ 展延該時段（一～兩個月）</button>
         <button type="button" id="msg">💬 通知對方</button>
         <button type="button" id="ics" hidden>🔔 加到手機行事曆（提醒自己）</button>
       </div>
@@ -471,10 +471,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p style="margin:0 0 4px;font-weight:700" id="rollWho"></p>
   <p class="hint" id="rollFrom" style="margin:0"></p>
   <label>頻率</label>
-  <div class="chips" id="rollIv"><button type="button" data-iv="7">每週</button><button type="button" data-iv="14">隔週</button></div>
+  <div class="chips" id="rollIv"><button type="button" data-iv="7">每週</button><button type="button" data-iv="14">每半個月</button><button type="button" data-iv="30">每個月</button></div>
   <label for="rollCount">再排幾次</label>
   <div class="cntRow"><button type="button" class="cntBtn" data-step="-1" data-for="rollCount" aria-label="少一次">−</button><input type="number" id="rollCount" min="1" max="60" value="4" inputmode="numeric"><button type="button" class="cntBtn" data-step="1" data-for="rollCount" aria-label="多一次">＋</button></div>
-  <div class="chips quickN" data-for="rollCount"><span class="qnL">快速選：</span><button type="button" data-w="4">1 個月</button><button type="button" data-w="8">2 個月</button><button type="button" data-w="13">3 個月</button><button type="button" data-w="26">6 個月</button></div>
+  <div class="chips quickN" data-for="rollCount"><span class="qnL">快速選：</span><button type="button" data-w="4">1 個月</button><button type="button" data-w="8">2 個月</button></div>
   <ul class="rollList" id="rollList"></ul>
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input type="checkbox" id="rollSkip" style="width:20px;min-height:20px"> 撞期的那週先跳過</label>
   <div class="acts"><button type="button" id="rollOk" class="primary">排入</button><button type="button" id="rollNo" class="ghostBtn">取消</button></div>
@@ -711,7 +711,7 @@ function renderCheck(){
   const x=draft(),box=$('check');
   if(!x.date||!x.start||!x.dur){box.className='check';box.innerHTML='選好時間，這裡會告訴你有沒有撞期。';return}
   const[reps,iv]=repOf(),all=items();let hard=[],soft=[];
-  for(let i=0;i<reps;i++){const c=clashes({...x,date:addDays(x.date,i*iv)},all);hard.push(...c.hard);soft.push(...c.soft)}
+  for(let i=0;i<reps;i++){const c=clashes({...x,date:stepD(x.date,i,iv)},all);hard.push(...c.hard);soft.push(...c.soft)}
   const end=ts(tm(x.start)+x.dur),outside=tm(x.start)<tm(S().open)||tm(x.start)+x.dur>tm(S().close);
   if(hard.length){box.className='check bad';box.innerHTML=`<b>跟 ${hard.length} 筆撞期：</b>${hard.map(y=>fmtY(y,x)).join('、')}`}
   else if(soft.length){box.className='check warn';box.innerHTML=`<b>可以排，但有點緊：</b>和 ${soft.map(y=>fmtY(y,x)).join('、')} 之間不到 ${S().buffer} 分鐘。`}
@@ -819,11 +819,14 @@ $('mCancel').onclick=()=>{closeModal();mHandlers.cancel&&mHandlers.cancel()};
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal'){closeModal();mHandlers.cancel&&mHandlers.cancel()}});
 
 /* ---------- save ---------- */
+const stepD=(d,k,iv)=>iv===30?addMonths(d,k):addDays(d,k*iv);
+const freqName=iv=>iv===30?'每個月':iv===14?'每半個月':'每週';
+const qCount=(w,iv)=>iv===30?({4:1,8:2,13:3,26:6})[w]:Math.round(w*7/(iv||7));
 function syncRep(){
   const iv=+$('fFreq').value,n=Math.max(2,Math.min(60,Math.round(+$('fCount').value)||2));
   $('fRepRow').hidden=!iv;$('fRep').value=iv?`${n}:${iv}`:'1:7';
-  if(iv&&$('fDate').value)$('fRepEnd').textContent=`最後一次：${mdw(addDays($('fDate').value,(n-1)*iv))}`;
-  document.querySelectorAll('.quickN[data-for=fCount] [data-w]').forEach(b=>b.classList.toggle('on',iv&&Math.round(+b.dataset.w*7/iv)===n));
+  if(iv&&$('fDate').value)$('fRepEnd').textContent=`最後一次：${mdw(stepD($('fDate').value,n-1,iv))}`;
+  document.querySelectorAll('.quickN[data-for=fCount] [data-w]').forEach(b=>b.classList.toggle('on',iv&&Math.max(2,qCount(+b.dataset.w,iv))===n));
 }
 function repOf(){if(editId)return[1,7];const[n,i]=($('fRep').value||'1:7').split(':').map(Number);return[n||1,i||7]}
 function readForm(){return{name:$('fName').value.trim(),res:normTags($('fRes').value),phone:$('fPhone').value.trim(),date:$('fDate').value,start:$('fStart').value,dur:Math.round(+$('fDur').value),note:$('fNote').value.trim()}}
@@ -833,7 +836,7 @@ function submitForm(){
   if(!base.date||!base.start)return;
   if(!(base.dur>0)||(tm($('fEnd').value)<=tm(base.start))){$('fEnd').focus();toast('結束時間要晚於開始時間');return}
   const[reps,iv]=repOf(),x={...base,id:editId||'__new'};let hard=[];
-  for(let i=0;i<reps;i++)hard.push(...clashes({...x,date:addDays(x.date,i*iv)},items()).hard);
+  for(let i=0;i<reps;i++)hard.push(...clashes({...x,date:stepD(x.date,i,iv)},items()).hard);
   if(hard.length)askOverlap(x,hard,{onOk:()=>saveBase(base,reps,iv),onFree:f=>{$('fStart').value=ts(f);renderCheck();submitForm()},onCancel:()=>$('fStart').focus()});
   else saveBase(base,reps,iv);
 }
@@ -845,7 +848,7 @@ function saveBase(base,reps,iv=7){
     if(!changed)$('notify').style.display='none';
   }else{
     leaveDemo();const series=reps>1?uid():'';
-    mutate(arr=>{for(let i=0;i<reps;i++)arr.push({...base,svc:'',id:uid(),series,date:addDays(base.date,i*iv)})},`已排入 ${base.name} ${md(base.date)} ${base.start}${reps>1?`，${iv===14?'隔週':'每週'}共 ${reps} 次`:''}`);
+    mutate(arr=>{for(let i=0;i<reps;i++)arr.push({...base,svc:'',id:uid(),series,date:stepD(base.date,i,iv)})},`已排入 ${base.name} ${md(base.date)} ${base.start}${reps>1?`，${freqName(iv)}共 ${reps} 次`:''}`);
   }
   day=base.date;closePanel();fillForm(null);render();
 }
@@ -869,10 +872,10 @@ function openRoll(){
 function rollPlan(){
   const x=items().find(y=>y.id===roll.id);if(!x)return[];
   const cnt=Math.max(1,Math.min(60,roll.cnt||1));
-  return Array.from({length:cnt},(_,i)=>{const n={...x,id:'__r'+i,date:addDays(roll.from,(i+1)*roll.iv)};return{n,hard:clashes(n,items()).hard}});
+  return Array.from({length:cnt},(_,i)=>{const n={...x,id:'__r'+i,date:stepD(roll.from,i+1,roll.iv)};return{n,hard:clashes(n,items()).hard}});
 }
 function renderRoll(){
-  document.querySelectorAll('.quickN[data-for=rollCount] [data-w]').forEach(b=>b.classList.toggle('on',Math.round(+b.dataset.w*7/roll.iv)===roll.cnt));
+  document.querySelectorAll('.quickN[data-for=rollCount] [data-w]').forEach(b=>b.classList.toggle('on',qCount(+b.dataset.w,roll.iv)===roll.cnt));
   document.querySelectorAll('#rollIv button').forEach(b=>b.classList.toggle('on',+b.dataset.iv===roll.iv));
   const plan=rollPlan(),bad=plan.filter(p=>p.hard.length).length;
   $('rollList').innerHTML=plan.map(p=>`<li class="${p.hard.length?'rb':''}">${mdw(p.n.date)} ${p.n.start}${p.hard.length?` <span>⚠ 跟 ${p.hard.map(y=>esc(y.name)).join('、')} 撞期${roll.skip?'，這週跳過':''}</span>`:' <span class="rk">✓</span>'}</li>`).join('');
@@ -901,7 +904,7 @@ function noticeText(x){
 }
 function swapText(a,b){return `【時段異動通知】\n${a.name} 和 ${b.name} 交換時段：\n・${a.name}：${slotLine(b)} → ${slotLine(a)}\n・${b.name}：${slotLine(a)} → ${slotLine(b)}\n如新時段不方便，請告訴我，謝謝！`}
 function cancelText(list){const x=list[0];return `【取消通知】\n${x.name}\n${list.map(y=>slotLine(y)).join('\n')}\n${list.length>1?'以上時段':'這個時段'}已取消，如需改期請告訴我，謝謝！`}
-function seriesText(x,plan){return `【固定時段通知】\n${x.name}\n每${plan.length>1&&plan[1].date&&(pd(plan[1].date)-pd(plan[0].date))/864e5===14?'隔週':'週'}${WD[pd(x.date).getDay()]} ${x.start}–${ts(span(x)[1])}${whoLine(x)}\n日期：${plan.map(p=>md(p.date)).join('、')}\n如有不方便的日期，請告訴我，謝謝！`}
+function seriesText(x,plan){return `【固定時段通知】\n${x.name}\n${(()=>{const g=plan.length>1?(pd(plan[1].date)-pd(plan[0].date))/864e5:7;return g===7?'每週'+WD[pd(x.date).getDay()]:g===14?'每半個月（週'+WD[pd(x.date).getDay()]+'）':'每月 '+pd(x.date).getDate()+' 日'})()} ${x.start}–${ts(span(x)[1])}${whoLine(x)}\n日期：${plan.map(p=>md(p.date)).join('、')}\n如有不方便的日期，請告訴我，謝謝！`}
 function markSent(id){const t=store.items.find(y=>y.id===id);if(t&&t.prev){t.prev.sent=true;persist()}}
 async function copyText(t,okMsg){
   try{await navigator.clipboard.writeText(t);toast(okMsg||'已複製，貼到 LINE 就能傳')}
@@ -935,7 +938,7 @@ document.addEventListener('click',e=>{
   const st=e.target.closest('.cntBtn');
   if(st){const inp=$(st.dataset.for);inp.value=Math.max(+inp.min||1,Math.min(+inp.max||60,(+inp.value||0)+(+st.dataset.step)));inp.dispatchEvent(new Event('input',{bubbles:true}));return}
   const q=e.target.closest('.quickN [data-w]');
-  if(q){const f=q.closest('.quickN').dataset.for,iv=f==='fCount'?+$('fFreq').value:roll.iv;const inp=$(f);inp.value=Math.max(+inp.min||1,Math.round(+q.dataset.w*7/(iv||7)));inp.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(q){const f=q.closest('.quickN').dataset.for,iv=f==='fCount'?+$('fFreq').value:roll.iv;const inp=$(f);inp.value=Math.max(+inp.min||1,qCount(+q.dataset.w,iv||7));inp.dispatchEvent(new Event('input',{bubbles:true}))}
 });
 function renderTagSug(){
   const cur=tagsOf({res:$('fRes').value}),cnt={};
