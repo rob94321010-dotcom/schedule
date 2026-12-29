@@ -289,6 +289,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <details class="hi"><summary>交換時段</summary><div>點 Ben 那格 →「⇄ 與別人交換時段」→ 再點 Alice 那格（可以先換到別天、別週）→ 確認。兩人的日期和時間會對調。</div></details>
       <details class="hi"><summary>密碼鎖</summary><div>在「設定與備份」可以設定 4～8 位數字密碼，離開超過 3 分鐘會自動上鎖。</div></details>
       <details class="hi"><summary>改錯了</summary><div>每次變更後 6 秒內都可以按「復原」。</div></details>
+      <details class="hi"><summary>匯出排程</summary><div>在頁面最下面「設定與備份」→「匯出排程」，選期間（本週、本月、自訂）和誰／哪裡，就能匯出成 Excel，或一次加進手機、電腦的行事曆。</div></details>
       <details class="hi"><summary>記得備份</summary><div>資料只存在這台裝置。偶爾到頁面最下面「設定與備份」按「匯出加密備份」，把檔案存到雲端硬碟或傳給自己；換手機或電腦時，在新裝置按「匯入備份」就能還原。手機和電腦的資料不會互通，要靠備份檔搬過去。</div></details>
       <p class="hTail">紅色＝重疊。電腦快捷鍵：N 新增、T 今天、← → 換頁、D 日、W 週、M 月。</p>
       <button type="button" class="hDone" id="helpClose">收起說明 ▴</button>
@@ -331,6 +332,18 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <p class="hint" style="margin-top:0">打開排程表時要先輸入密碼，防止手機借給別人時被翻看。</p>
       <p class="hint" id="lockState"></p>
       <div class="acts"><button type="button" id="lockSet">設定密碼鎖</button><button type="button" id="lockOff" class="ghostBtn" hidden>關閉密碼鎖</button></div>
+      <h4 class="sh">📤 匯出排程</h4>
+      <p class="hint" style="margin-top:0">把一段期間的排程存成檔案：Excel 可以自己整理、統計；行事曆檔可以一次加進手機或電腦的行事曆。</p>
+      <div class="row">
+        <div><label for="exRange">期間</label><select id="exRange"><option value="week">本週</option><option value="month" selected>本月</option><option value="next30">接下來 30 天</option><option value="all">全部</option><option value="custom">自訂…</option></select></div>
+        <div><label for="exWho">誰／哪裡</label><select id="exWho"><option value="">全部</option></select></div>
+      </div>
+      <div class="row" id="exCustom" hidden>
+        <div><label for="exFrom">從</label><input type="date" id="exFrom"></div>
+        <div><label for="exTo">到</label><input type="date" id="exTo"></div>
+      </div>
+      <p class="hint" id="exCount"></p>
+      <div class="acts"><button type="button" id="exCsv" class="primary">匯出 Excel</button><button type="button" id="exIcs">匯出到行事曆</button></div>
       <h4 class="sh">💾 備份與換裝置</h4>
       <p class="hint" style="margin-top:0">資料只在這台裝置裡。匯出時設一組密碼，會產生一個加密的備份檔，可以存到雲端硬碟或用 LINE 傳給自己。換手機或電腦時，在新的裝置按「匯入備份」並輸入密碼就能還原。沒有密碼的人打開只會看到亂碼。</p>
       <p class="hint" id="lastBk"></p>
@@ -1275,6 +1288,45 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-video]'))retur
   $('help').open=true;const v=$('demoVid');v.scrollIntoView({behavior:'smooth',block:'center'});
   try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}});
 $('help').addEventListener('toggle',()=>{if(!$('help').open){try{$('demoVid').pause()}catch(_){}}});
+
+/* ---------- export (Excel / calendar file) ---------- */
+function exPick(){
+  const r=$('exRange').value;let from='0000-01-01',to='9999-12-31',label='全部';
+  if(r==='week'){from=weekStart(day);to=addDays(from,6);label=from+'至'+to}
+  else if(r==='month'){const d=pd(day);from=ds(new Date(d.getFullYear(),d.getMonth(),1));to=ds(new Date(d.getFullYear(),d.getMonth()+1,0));label=(d.getMonth()+1)+'月'}
+  else if(r==='next30'){from=T;to=addDays(T,29);label=from+'起30天'}
+  else if(r==='custom'){from=$('exFrom').value||T;to=$('exTo').value||from;if(to<from)[from,to]=[to,from];label=from+'至'+to}
+  const who=$('exWho').value;
+  const list=store.items.filter(x=>x.date>=from&&x.date<=to&&(!who||tagsOf(x).includes(who))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  return {list,label:label+(who?'-'+who:'')};
+}
+function exRefresh(){
+  $('exCustom').hidden=$('exRange').value!=='custom';
+  const cur=$('exWho').value,tags=[...new Set(store.items.flatMap(tagsOf))].sort();
+  $('exWho').innerHTML='<option value="">全部</option>'+tags.map(t=>`<option value="${esc(t)}"${t===cur?' selected':''}>${esc(t)}</option>`).join('');
+  const n=exPick().list.length;$('exCount').textContent=n?`這段期間共 ${n} 筆`:'這段期間沒有排程';
+  $('exCsv').disabled=$('exIcs').disabled=!n;
+}
+['exRange','exWho','exFrom','exTo'].forEach(id=>$(id).addEventListener('input',exRefresh));
+document.querySelector('details.set').addEventListener('toggle',e=>{if(e.target.open){if(!$('exFrom').value){$('exFrom').value=T;$('exTo').value=addDays(T,29)}exRefresh()}});
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+$('exCsv').onclick=async()=>{
+  const {list,label}=exPick();if(!list.length)return;
+  const rows=[['日期','星期','開始','結束','時長（分鐘）','標題','誰／哪裡','電話','備註']].concat(list.map(x=>[x.date,'週'+WD[pd(x.date).getDay()],x.start,ts(tm(x.start)+(+x.dur)),x.dur,x.name,x.res,x.phone,x.note]));
+  const csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  try{await downloads.save({filename:`排程表-${label}.csv`,data:csv,type:'text/csv'});toast(`已匯出 ${list.length} 筆，用 Excel 或 Google 試算表打開`)}
+  catch(e){if(!(e&&e.name==='AbortError'))toast('沒有匯出')}
+};
+$('exIcs').onclick=async()=>{
+  const {list,label}=exPick();if(!list.length)return;
+  const f=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+  const e=v=>String(v||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const ev=list.map(x=>{const st=pd(x.date);st.setMinutes(tm(x.start));const en=new Date(st.getTime()+x.dur*60000);
+    return ['BEGIN:VEVENT','UID:'+x.id+'@paichengbiao','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+e(x.name+(x.res?' · '+x.res:'')),'DESCRIPTION:'+e(x.note),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+e(x.name),'END:VALARM','END:VEVENT'].join('\r\n')});
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//paichengbiao//TW','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n');
+  try{await downloads.save({filename:`排程表-${label}.ics`,data:ics,type:'text/calendar'});toast(`已匯出 ${list.length} 筆，打開檔案就能加進行事曆`)}
+  catch(err){if(!(err&&err.name==='AbortError'))toast('沒有匯出')}
+};
 showLockState();showLastBk();renderBanners();
 if(lockInfo())lockNow();
 }
